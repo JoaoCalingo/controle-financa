@@ -11,6 +11,7 @@
 		<div class="banner">
 			<!--Imagem do banner -->
 		</div>
+
 		<div class="card-financa">
 			<!--Cards do plano financeiro -->
 			<div class="renda card">
@@ -47,14 +48,15 @@
 				<span class="status"></span>
 			</div>
 		</div>
+
 		<div class="fluxo">
 
 			<div class="fluxo-top">
-				<div class="addTran">
-				
+				<div class="addTrans">
+					<a href="" class="trans">Nova Transação</a>
 				</div>
 				<div class="pesqui">
-	
+					<input type="text" name="pesquisa">
 				</div>
 			</div>
 			
@@ -63,6 +65,37 @@
 			</div>
 			
 			<!-- Todo fluxo de entrada e saida -->
+		</div>
+	</div>
+	<div id="fundo" >
+
+		<div class="center">
+
+			<div class="janela">
+
+				<div class="formulario">
+					<h2>Nova Transação</h2>
+					<input type="text" placeholder="Nome da Transação" id="text">
+					<input type="number" placeholder="Quantia da Transação" id="number">
+					<div class="tipoTra">
+						<div class="rend-tra">
+							<input type="radio" name="tipoTransacao" id="renda">
+							<label for="renda">Renda</label>
+						</div>
+						<div class="gast-tra">
+							<input type="radio" name="tipoTransacao" id="gasto" checked>
+							<label for="gasto">Gasto</label>
+						</div>
+						
+					</div>
+					<div class="btns">
+						<button id="canc">cancelar</button>
+						<button id="salv">salvar</button>
+					</div>
+	
+				</div>
+				
+			</div>
 		</div>
 	</div>
 </body>
