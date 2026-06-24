@@ -48,9 +48,7 @@
 .tipoTra > .rend-tra > label{
     color: var(--color-green-text);
 }
-.tipoTra > .rend-tra > #renda::-ms-check{
-    
-}
+
 
 .tipoTra > .gast-tra > label{
     color: var(--color-red-text);
