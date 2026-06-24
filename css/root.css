@@ -1,7 +1,9 @@
 :root{
-    --color-red-text : #red;
-    --color-green-text : #green;
-    --color-grey-text: #grey;
-    --color-black-text : #black;
-    -- 
+    --color-fundo: #CCCCCC;
+    --color-red-text: #f81f26;
+    --color-green-text : #1C9B3B;
+    --color-grey-text: #606060;
+    --color-black-text: #0C0C0C;
+    --color-red-card: #cf080f; 
+    --color-white: #EEEEEE;
 }
