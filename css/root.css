@@ -1,13 +1,19 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
 :root{
     --color-fundo-1: #CCCCCC;
     --color-fundo-2: #272822;
+
     --color-red-text: #f81f26;
-    --color-green-text : #1C9B3B;
+    --color-green-text : #20ca4b;
     --color-grey-text: #606060;
     --color-black-text: #0C0C0C;
-    --color-red-card: #cf080f; 
-    --color-white: #EEEEEE;
+    --color-white-text: #EEEEEE;
 
-
-
+    --color-red-card: #cf080f;
+    --color-green-card : #1C9B3B; 
+    --color-grey-card: #5f5f5f;  
 }
