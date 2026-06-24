@@ -1,5 +1,6 @@
 :root{
-    --color-fundo: #CCCCCC;
+    --color-fundo-1: #CCCCCC;
+    --color-fundo-2: #272822;
     --color-red-text: #f81f26;
     --color-green-text : #1C9B3B;
     --color-grey-text: #606060;
@@ -8,5 +9,5 @@
     --color-white: #EEEEEE;
 
 
-    
+
 }
