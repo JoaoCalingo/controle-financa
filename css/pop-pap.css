@@ -10,7 +10,6 @@
     backdrop-filter: blur;
 }
 .center{
-    border: 1px solid red;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -47,11 +46,12 @@
 
 .tipoTra > .rend-tra > label{
     color: var(--color-green-text);
+    cursor: pointer;
 }
-
 
 .tipoTra > .gast-tra > label{
     color: var(--color-red-text);
+    cursor: pointer;
 }
 .btns{
     display: flex;

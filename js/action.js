@@ -1,5 +1,12 @@
-const valor = 3;
+const fundo = document.querySelector('#fundo')
+const transacao = document.querySelector('#nova-Transacao') 
+const btnCancelar = document.querySelector('#canc');
+const btnSalvar = document.querySelector('#salv');
 
-valor = 4;
+function mostrarPoP(e){
+    e.style.display = 'block'; 
+}
 
-console.log(valor);
+transacao.addEventListener("click", () => {
+    mostrarPoP(fundo);
+});
