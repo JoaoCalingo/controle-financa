@@ -42,7 +42,7 @@ function criarObjecto(nome,valor,tipo,data){
         tipo: tipo,
         data: data
     } 
-
+    
     return historico;
 }
 
@@ -55,7 +55,13 @@ btnCancelar.addEventListener("click", () => {
 });
 btnSalvar.addEventListener("click", () => {
     transHistorico = pegarosCampos(fundo.querySelector('.center .janela .formulario'))
-    console.log(transHistorico)
+    
+    let f = JSON.stringify(transHistorico)
+    console.log(f);
+
+    
     zerarOsCampos(fundo.querySelector('.center .janela .formulario'))
     esconderPoP(fundo);
 })
+
+

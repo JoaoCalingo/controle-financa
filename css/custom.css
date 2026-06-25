@@ -68,7 +68,7 @@
     height: 20px;
 }
 .fluxo{
-    border: 1px solid red;
+
     display: flex;
     flex-direction: column;
     gap: 20px;
@@ -121,6 +121,7 @@ tbody > tr > td{
 }
 tbody > tr > td > img{
     width: 25px;
+    cursor: pointer;
 }
 .valorPositivo{
     color: var(--color-green-text);
