@@ -30,7 +30,9 @@
 .formulario > #text,
 .formulario > #text::placeholder,
 .formulario > #number,
-.formulario > #number::placeholder{
+.formulario > #number::placeholder,
+.formulario > #data,
+.formulario > #data::placeholder{
     padding: 0 0 0 5px;
     border: none;
     height: 40px;
