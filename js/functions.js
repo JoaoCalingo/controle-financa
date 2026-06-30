@@ -1,10 +1,10 @@
-function mostrarPoP(e){
+export function mostrarPoP(e){
     e.style.display = 'block'; 
 }
-function esconderPoP(e){
+export function esconderPoP(e){
     e.style.display = 'none';
 }
-function zerarOsCampos(e){
+export function zerarOsCampos(e){
     const text = e.querySelector('#text').value = '';
     const number = e.querySelector('#number').value = '';
     var radio1 = e.querySelector('#renda')
@@ -18,10 +18,4 @@ function zerarOsCampos(e){
         radio[1].checked = true
     }
         
-}
-
-module.exports = {
-    mostrarPoP,
-    esconderPoP,
-    zerarOsCampos
 }

@@ -1,8 +1,11 @@
+//import {mostrarPoP, esconderPoP, zerarOsCampos} from './functions';
+
 const fundo = document.querySelector('#fundo')
 const transacao = document.querySelector('#nova-Transacao') 
 const btnCancelar = document.querySelector('#canc');
 const btnSalvar = document.querySelector('#salv');
 let transHistorico = {}
+
 
 function mostrarPoP(e){
     e.style.display = 'block'; 
@@ -10,6 +13,7 @@ function mostrarPoP(e){
 function esconderPoP(e){
     e.style.display = 'none';
 }
+    
 function zerarOsCampos(e){
     const text = e.querySelector('#text').value = '';
     const number = e.querySelector('#number').value = '';
@@ -22,6 +26,7 @@ function zerarOsCampos(e){
     radio[0].checked == true ? radio[1].checked = true : radio[1].checked = true;
          
 }
+
 function pegarosCampos(e){
     const text = e.querySelector('#text').value ;
     const number = e.querySelector('#number').value ;
@@ -56,10 +61,25 @@ btnCancelar.addEventListener("click", () => {
 btnSalvar.addEventListener("click", () => {
     transHistorico = pegarosCampos(fundo.querySelector('.center .janela .formulario'))
     
-    let f = JSON.stringify(transHistorico)
-    console.log(f);
-
+    console.log(JSON.stringify(transHistorico));
     
+    fetch("tabela.php", {
+        method: 'POST',
+        body: JSON.stringify(transHistorico)
+        
+    }).then(response =>{
+        if (!response.ok) {
+            throw new Error(`erro na requisição ${response.status}`)
+        }
+        return response.json();
+    }).then(dado => {
+        console.log(dado);
+    }).catch(erro => {
+        console.log(erro.message);
+    })
+    //console.log(JSON.stringify(transHistorico));
+    
+
     zerarOsCampos(fundo.querySelector('.center .janela .formulario'))
     esconderPoP(fundo);
 })
