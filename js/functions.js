@@ -19,3 +19,26 @@ export function zerarOsCampos(e){
     }
         
 }
+function pegarosCampos(e){
+    const text = e.querySelector('#text').value ;
+    const number = e.querySelector('#number').value ;
+    const data = e.querySelector('#data').value;
+    var radio1 = e.querySelector('#renda')
+    var radio2 = e.querySelector('#gasto')
+    const radio = [radio1,radio2]
+    
+    var verdade;
+    radio[0].checked == true ? verdade = radio[0] : verdade = radio[1];
+    
+    return criarObjecto(text,number,verdade.id,data);
+}
+function criarObjecto(nome,valor,tipo,data){
+    var historico = {
+        nome: nome,
+        quantia: valor,
+        tipo: tipo,
+        data: data
+    } 
+    
+    return historico;
+}

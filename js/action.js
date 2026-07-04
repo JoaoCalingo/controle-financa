@@ -1,9 +1,9 @@
-//import {mostrarPoP, esconderPoP, zerarOsCampos} from './functions';
 
 const fundo = document.querySelector('#fundo')
 const transacao = document.querySelector('#nova-Transacao') 
 const btnCancelar = document.querySelector('#canc');
 const btnSalvar = document.querySelector('#salv');
+const formValor = document.querySelector('.formulario');
 let transHistorico = {}
 
 
@@ -27,30 +27,6 @@ function zerarOsCampos(e){
          
 }
 
-function pegarosCampos(e){
-    const text = e.querySelector('#text').value ;
-    const number = e.querySelector('#number').value ;
-    const data = e.querySelector('#data').value;
-    var radio1 = e.querySelector('#renda')
-    var radio2 = e.querySelector('#gasto')
-    const radio = [radio1,radio2]
-    
-    var verdade;
-    radio[0].checked == true ? verdade = radio[0] : verdade = radio[1];
-    
-    return criarObjecto(text,number,verdade.id,data);
-}
-function criarObjecto(nome,valor,tipo,data){
-    var historico = {
-        nome: nome,
-        quantia: valor,
-        tipo: tipo,
-        data: data
-    } 
-    
-    return historico;
-}
-
 transacao.addEventListener("click", () => {
     mostrarPoP(fundo);
 });
@@ -58,30 +34,20 @@ btnCancelar.addEventListener("click", () => {
     zerarOsCampos(fundo.querySelector('.center .janela .formulario'))
     esconderPoP(fundo);
 });
-btnSalvar.addEventListener("click", () => {
-    transHistorico = pegarosCampos(fundo.querySelector('.center .janela .formulario'))
-    
-    console.log(JSON.stringify(transHistorico));
-    
-    fetch("tabela.php", {
-        method: 'POST',
-        body: JSON.stringify(transHistorico)
-        
-    }).then(response =>{
-        if (!response.ok) {
-            throw new Error(`erro na requisição ${response.status}`)
-        }
-        return response.json();
-    }).then(dado => {
-        console.log(dado);
-    }).catch(erro => {
-        console.log(erro.message);
+
+
+btnSalvar.addEventListener("click", event => {
+    event.preventDefault();
+
+    const foru = new FormData(formValor)
+    console.log(foru)
+    //console.log("ola")
+
+    fetch("./tabela.php", {
+        method: "POST",
+        body: foru
     })
-    //console.log(JSON.stringify(transHistorico));
-    
 
-    zerarOsCampos(fundo.querySelector('.center .janela .formulario'))
-    esconderPoP(fundo);
-})
-
-
+    //zerarOsCampos(fundo.querySelector('.center .janela .formulario'))
+    //esconderPoP(fundo);
+});

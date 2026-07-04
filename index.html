@@ -109,28 +109,28 @@
 
 			<div class="janela">
 
-				<div class="formulario">
+				<form action="" class="formulario" id="form">
 					<h2>Nova Transação</h2>
-					<input type="text" placeholder="Nome da Transação" id="text">
-					<input type="number" placeholder="Quantia da Transação" id="number">
+					<input type="text" name="nameTransacao" placeholder="Nome da Transação" id="text">
+					<input type="number" name="qtdTransacao" placeholder="Quantia da Transação" id="number">
 					<div class="tipoTra">
 						<div class="rend-tra">
-							<input type="radio" name="tipoTransacao" id="renda" class="radio" checked>
+							<input type="radio" name="tipoTransacao" id="renda" class="radio" value="Renda" checked>
 							<label for="renda">Renda</label>
 						</div>
 						<div class="gast-tra">
-							<input type="radio" name="tipoTransacao" id="gasto" class="radio">
+							<input type="radio" name="tipoTransacao" id="gasto" class="radio" value="Gasto">
 							<label for="gasto">Gasto</label>
 						</div>
 						
 					</div>
-					<input type="date" name="data" id="data">
+					<input type="date" name="datatransacao" id="data">
 					<div class="btns">
 						<button id="canc">cancelar</button>
-						<button id="salv">salvar</button>
+						<button type="submit" id="salv">salvar</button>
 					</div>
 	
-				</div>
+				</form>
 				
 			</div>
 		</div>
