@@ -1,21 +1,24 @@
 <?php
 
-//require_once "./php/connection.php"
+require_once 'php/connection.php';
+require_once 'php/transacao.php';
+require_once 'php/transacaoDao.php';
 
-echo "test#";
-echo isset($_POST);
-var_dump(json_encode($_POST));
+/* Recebendo os dados do JS para PHP via POST
+ * Colocando os valores vindo do JS para os setters da class transacao
+ * Depos levar para o TransacaoDao
+ */
 
-//echo $_POST['tipoTransacao'];
-/*
-$novo = new Connect();
-$novo::connection_BD();
-*/
-/*
-$connection = new mysqli('localhost','root','','controle-financa');
+$ts = new Transacao();
+$ts->setNome($_POST['nameTransacao']);
+$ts->setQtd($_POST['qtdTransacao']);
+$ts->setTipo($_POST['tipoTransacao']);
+$ts->setData($_POST['datatransacao']);
 
-if ($connection->connect_error) {
-	die("falha na connection ".$connection->connect_error); 
-}
-*/
+
+/*Ação do Sistema*/
+$td = new TransacaoDao();
+$td->insert($ts);
+
+
 ?>
