@@ -36,18 +36,28 @@ btnCancelar.addEventListener("click", () => {
 });
 
 
-btnSalvar.addEventListener("click", event => {
+btnSalvar.addEventListener("click", async (event) => {
     event.preventDefault();
 
     const foru = new FormData(formValor)
-    console.log(foru)
+    //console.log(foru)
     //console.log("ola")
 
     fetch("./tabela.php", {
         method: "POST",
         body: foru
     })
+    .then((dados) => dados.json())
+    .catch((err) => console.log(err))
 
-    //zerarOsCampos(fundo.querySelector('.center .janela .formulario'))
-    //esconderPoP(fundo);
+
+    const x = document.querySelector('.x');
+    //x.innerHTML = "ola";
+
+    
+    
+    zerarOsCampos(fundo.querySelector('.center .janela .formulario'))
+    //fundo.querySelector('.center .janela .formulario').reset();
+    esconderPoP(fundo);
+    
 });

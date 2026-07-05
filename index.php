@@ -1,13 +1,32 @@
+<?php
+	require_once 'php/connection.php';
+	require_once 'php/transacao.php';
+	require_once 'php/transacaoDao.php';
+	require_once 'php/saldo.php';
+	require_once 'php/saldoDao.php';
+
+	$sp = new SaldoDao();
+	$saldo = new Saldo();
+
+	var_dump($sp->pegarRenda());
+
+	//$saldo->setTotalRenda();
+
+
+	$totalRenda = 120;
+	$totalGasto = 15;
+	$totalSaldo = $totalRenda - $totalGasto;
+?>
 <!DOCTYPE html>
 <html>
 <head>
 	<meta charset="utf-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
-	<link rel="stylesheet" href="css/main.css">
+	<link rel="stylesheet" href="css/main.php">
 	<title>Fox - Check</title>
 	
 </head>
-<body>
+<body >
 	<div class="master">
 		<div class="banner">
 			<!--Imagem do banner -->
@@ -21,7 +40,7 @@
 				</div>
 				
 				<div class="valor">
-					<span class="valores">15000</span> <span class="moeda">kzs</span>
+					<span class="valores"><?php echo $totalRenda;?></span> <span class="moeda">kzs</span>
 				</div> 
 
 				<span class="status"></span>
@@ -32,7 +51,7 @@
 				</div>
 				
 				<div class="valor">
-					<span class="valores">15000</span> <span class="moeda">kzs</span>
+					<span class="valores"><?php echo $totalGasto;?></span> <span class="moeda">kzs</span>
 				</div> 
 
 				<span class="status"></span>
@@ -43,7 +62,7 @@
 				</div>
 				
 				<div class="valor">
-					<span class="valores">15000</span> <span class="moeda">kzs</span>
+					<span class="valores"><?php echo $totalSaldo;?></span> <span class="moeda">kzs</span>
 				</div> 
 
 				<span class="status"></span>
@@ -62,7 +81,9 @@
 			</div>
 			<hr>
 			<div class="historico">
-
+				<?php
+					$td = new TransacaoDao();
+				?>
 				<table>
 					<thead>
 						<tr>
@@ -74,27 +95,32 @@
 						</tr>
 					</thead>
 					<tbody>
+						<span class="x"></span>
+						<?php
+							if($td->read() > 0){
+								foreach($td->read() as $result){
+						?>
 						<tr>
-							<td>1</td>
-							<td>Compra de teclado</td>
-							<td>1500</td>
-							<td>12/06/2026</td>
+							<td><?php echo $result['idTransacao'] ?></td>
+							<td><?php echo $result['nomeTransacao'] ?></td>
+							<?php 
+								if ($result['tipoTransacao'] == "Renda"){
+							?>		
+								<td class="valorPositivo"><?php echo $result['quantiaTransacao'] ?></td>
+							<?php
+								}else{
+							?>
+								<td class="valorNegativo"><?php echo $result['quantiaTransacao'] ?></td>
+							<?php
+								} 
+							?>
+							<td><?php echo $result['dataTransacao'] ?></td>
 							<td><img src="./img/icon/delete.png" alt="deletar"></td>
 						</tr>
-						<tr>
-							<td>2</td>
-							<td>Compra de teclado</td>
-							<td>1500</td>
-							<td>12/06/2026</td>
-							<td><img src="./img/icon/delete.png" alt="deletar"></td>
-						</tr>
-						<tr>
-							<td>3</td>
-							<td>Compra de teclado</td>
-							<td>1500</td>
-							<td>12/06/2026</td>
-							<td><img src="./img/icon/delete.png" alt="deletar"></td>
-						</tr>
+						<?php
+								}
+							}
+						?>
 					</tbody>
 				</table>
 

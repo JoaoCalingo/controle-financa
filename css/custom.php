@@ -1,5 +1,7 @@
-@import url(./root.css);
-@import url(./pop-pap.css);
+<?php header("Content-type: text/css") ?>
+
+@import url(./root.php);
+@import url(./pop-pap.php);
 
 .master{
     display: flex;

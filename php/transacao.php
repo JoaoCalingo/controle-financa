@@ -1,9 +1,16 @@
 <?php
 
 class Transacao{
-	private $nome, $qtd, $data, $tipo;
+	private $id, $nome, $qtd, $data, $tipo;
 
 	/*Getters e Setters*/
+
+	public function getId(){
+		return $this->id;
+	}
+	public function setId($value){
+		$this->id = $value;
+	}
 
 	public function getNome(){
 		return $this->nome;
@@ -35,6 +42,6 @@ class Transacao{
 
 	
 
-	
+
 }
 ?>

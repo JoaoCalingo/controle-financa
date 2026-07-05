@@ -18,7 +18,6 @@ $ts->setData($_POST['datatransacao']);
 
 /*Ação do Sistema*/
 $td = new TransacaoDao();
-$td->insert($ts);
-
+echo json_encode($td->insert($ts));
 
 ?>
