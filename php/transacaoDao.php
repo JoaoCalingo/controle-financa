@@ -48,8 +48,8 @@ class TransacaoDao{
 		}
 	}
 
-	public function delete(Transacao $ts){
-
+	public function delete($id){
+		echo $id;
 	}
 
 	public function consulta(){

@@ -8,14 +8,15 @@
 	$sp = new SaldoDao();
 	$saldo = new Saldo();
 
-	var_dump($sp->pegarRenda());
+	$renda = is_array($sp->pegarRenda()) ? array_sum($sp->pegarRenda()) : 0;
+	$gasto = is_array($sp->pegarGasto()) ? array_sum($sp->pegarGasto()) : 0;
 
-	//$saldo->setTotalRenda();
 
+	$saldo->setTotalRenda($renda);
+	$saldo->setTotalGasto($gasto);
+	$total = $saldo->getTotalRenda() - $saldo->getTotalGasto();
 
-	$totalRenda = 120;
-	$totalGasto = 15;
-	$totalSaldo = $totalRenda - $totalGasto;
+	$saldo->setTotalSaldo($total);
 ?>
 <!DOCTYPE html>
 <html>
@@ -40,7 +41,7 @@
 				</div>
 				
 				<div class="valor">
-					<span class="valores"><?php echo $totalRenda;?></span> <span class="moeda">kzs</span>
+					<span class="valores"><?php echo $saldo->getTotalRenda() ;?></span> <span class="moeda">kzs</span>
 				</div> 
 
 				<span class="status"></span>
@@ -51,7 +52,7 @@
 				</div>
 				
 				<div class="valor">
-					<span class="valores"><?php echo $totalGasto;?></span> <span class="moeda">kzs</span>
+					<span class="valores"><?php echo $saldo->getTotalGasto() ;?></span> <span class="moeda">kzs</span>
 				</div> 
 
 				<span class="status"></span>
@@ -62,7 +63,7 @@
 				</div>
 				
 				<div class="valor">
-					<span class="valores"><?php echo $totalSaldo;?></span> <span class="moeda">kzs</span>
+					<span class="valores"><?php echo $saldo->getTotalSaldo() ;?></span> <span class="moeda">kzs</span>
 				</div> 
 
 				<span class="status"></span>
@@ -101,21 +102,21 @@
 								foreach($td->read() as $result){
 						?>
 						<tr>
-							<td><?php echo $result['idTransacao'] ?></td>
-							<td><?php echo $result['nomeTransacao'] ?></td>
+							<td><?php echo $result['idTransacao']; ?></td>
+							<td><?php echo $result['nomeTransacao']; ?></td>
 							<?php 
 								if ($result['tipoTransacao'] == "Renda"){
 							?>		
-								<td class="valorPositivo"><?php echo $result['quantiaTransacao'] ?></td>
+								<td class="valorPositivo"><?php echo $result['quantiaTransacao']; ?></td>
 							<?php
 								}else{
 							?>
-								<td class="valorNegativo"><?php echo $result['quantiaTransacao'] ?></td>
+								<td class="valorNegativo"><?php echo $result['quantiaTransacao']; ?></td>
 							<?php
 								} 
 							?>
-							<td><?php echo $result['dataTransacao'] ?></td>
-							<td><img src="./img/icon/delete.png" alt="deletar"></td>
+							<td><?php echo $result['dataTransacao']; ?></td>
+							<td><a href="<?php echo $result['idTransacao'];?>"><img src="./img/icon/delete.png" alt="deletar"></a> </td>
 						</tr>
 						<?php
 								}

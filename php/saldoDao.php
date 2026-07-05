@@ -1,49 +1,51 @@
 <?php
 	class SaldoDao{
 
-		public function calcularSaldoTotal(Saldo $saldo){
-
-			$maiorSaldo = maiorSaldo($saldo->getTotalRenda(),$saldo->getTotalGasto());
-			$menorSaldo = menorSaldo($saldo->getTotalRenda(),$saldo->getTotalGasto());
-
-			return $saldo->setTotalSaldo($maiorSaldo - $menorSaldo);
-		}
-
 		public function pegarRenda(){
+			
 			$sql = "SELECT * FROM transacao WHERE tipoTransacao = ?";
 
 			$stmt = Connect::getCon()->prepare($sql);
 			$stmt->bindValue(1, "Renda");
 			$stmt->execute();
 
-			if ($stmt->rowCount() > 1) {
-				return $stmt->fetchAll(PDO::FETCH_ASSOC);
+			if ($stmt->rowCount() > 0) {
+
+				$result = $stmt->fetchAll(PDO::FETCH_ASSOC);
+				
+				$valorRenda = array();
+				
+				foreach ($result as $key => $value) {
+					$valorRenda[$key] = $value['quantiaTransacao'];
+				}
+
+				return $valorRenda;
 			}
 		}
 
-		public function maiorSaldo($renda,$gasto){
-			$maiorSaldo = 0;
-			if ($renda > $gasto) {
-				$maiorSaldo = $renda;
-			}else if ($gasto > $renda) {
-				$maiorSaldo = $gasto;
-			}else{
-				$maiorSaldo = $renda;
+		public function pegarGasto(){
+			
+			$sql = "SELECT * FROM transacao WHERE tipoTransacao = ?";
+
+			$stmt = Connect::getCon()->prepare($sql);
+			$stmt->bindValue(1, "Gasto");
+			$stmt->execute();
+
+			if ($stmt->rowCount() > 0) {
+
+				$result = $stmt->fetchAll(PDO::FETCH_ASSOC);
+				
+				$valorRenda = array();
+				
+				foreach ($result as $key => $value) {
+					$valorRenda[$key] = $value['quantiaTransacao'];
+				}
+
+				return $valorRenda;
 			}
-			return $maiorSaldo;
 		}
 
-		public function menorSaldo($renda,$gasto){
-			$menorSaldo = 0;
-			if ($renda < $gasto) {
-				$menorSaldo = $renda;
-			}else if ($gasto < $renda) {
-				$menorSaldo = $gasto;
-			}else{
-				$menorSaldo = $gasto;
-			}
-			return $menorSaldo;
-		}
+		
 	}
 
 ?>

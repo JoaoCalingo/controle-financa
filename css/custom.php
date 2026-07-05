@@ -121,10 +121,11 @@ thead > tr > th{
 tbody > tr > td{
     text-align: center;
 }
-tbody > tr > td > img{
+tbody > tr > td > a > img{
     width: 25px;
     cursor: pointer;
 }
+
 .valorPositivo{
     color: var(--color-green-text);
 }
