@@ -49,11 +49,40 @@ class TransacaoDao{
 	}
 
 	public function delete($id){
-		echo $id;
+		$sql = "DELETE FROM transacao WHERE idTransacao = ?";
+		$stmt = Connect::getCon()->prepare($sql);
+		$stmt->bindValue(1, $id);
+		if ($stmt->execute()) {
+
+			$sql1 = "SELECT * FROM transacao WHERE idTransacao = ?";
+
+			$stmt1 = Connect::getCon()->prepare($sql1);
+			$stmt1->bindValue(1, $id);
+			$stmt1->execute();
+
+			if ($stmt1->rowCount() == 0) {
+				return "Eliminado com sucesso";
+			}else{
+				return "Erro ao Eliminar";
+			}
+		}else{
+
+			return "Erro !!!";
+		}
 	}
 
-	public function consulta(){
+	public function consulta($id){
+		$sql1 = "SELECT * FROM transacao WHERE idTransacao = ?";
 
+			$stmt1 = Connect::getCon()->prepare($sql1);
+			$stmt1->bindValue(1, $id);
+			$stmt1->execute();
+
+			if ($stmt1->rowCount() == 0) {
+				return "Eliminado com sucesso";
+			}else{
+				return "Erro ao Eliminar";
+			}
 	}
 }
 

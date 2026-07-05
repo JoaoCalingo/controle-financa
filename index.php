@@ -116,10 +116,25 @@
 								} 
 							?>
 							<td><?php echo $result['dataTransacao']; ?></td>
-							<td><a href="<?php echo $result['idTransacao'];?>"><img src="./img/icon/delete.png" alt="deletar"></a> </td>
+							<td><a onclick="<?php $td->consulta($result['idTransacao']); ?>"><img src="./img/icon/delete.png" alt="deletar"></a> </td>
 						</tr>
 						<?php
 								}
+							}else{
+
+						?>
+
+						<tr>
+							<td>-</td>
+							<td>-</td>
+							<td>-</td>
+							<td>-</td>
+							<td>-</td>
+						</tr>
+
+
+						<?php
+
 							}
 						?>
 					</tbody>
