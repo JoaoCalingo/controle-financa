@@ -1,5 +1,5 @@
 import {mostrarPoP} from './functions.js';
-console.log(mostrarPoP())
+//console.log(mostrarPoP())
 
 const fundo = document.querySelector('#fundo')
 const transacao = document.querySelector('#nova-Transacao') 
@@ -57,9 +57,9 @@ btnSalvar.addEventListener("click", async (event) => {
 
     
     
-    zerarOsCampos(fundo.querySelector('.center .janela .formulario'))
+    //zerarOsCampos(fundo.querySelector('.center .janela .formulario'))
     //fundo.querySelector('.center .janela .formulario').reset();
-    esconderPoP(fundo);
+    //esconderPoP(fundo);
     
 });
 

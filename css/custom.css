@@ -120,7 +120,7 @@ thead > tr > th{
 tbody > tr > td{
     text-align: center;
 }
-tbody > tr > td > a > img{
+tbody > tr > td > a >img , tbody > tr > td > img{
     width: 25px;
     cursor: pointer;
 }

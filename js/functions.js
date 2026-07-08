@@ -19,7 +19,7 @@ export function zerarOsCampos(e){
     }
         
 }
-function pegarosCampos(e){
+export function pegarosCampos(e){
     const text = e.querySelector('#text').value ;
     const number = e.querySelector('#number').value ;
     const data = e.querySelector('#data').value;
@@ -32,7 +32,7 @@ function pegarosCampos(e){
     
     return criarObjecto(text,number,verdade.id,data);
 }
-function criarObjecto(nome,valor,tipo,data){
+export function criarObjecto(nome,valor,tipo,data){
     var historico = {
         nome: nome,
         quantia: valor,
