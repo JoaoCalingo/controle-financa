@@ -1,3 +1,5 @@
+import {mostrarPoP} from './functions.js';
+console.log(mostrarPoP())
 
 const fundo = document.querySelector('#fundo')
 const transacao = document.querySelector('#nova-Transacao') 
@@ -6,10 +8,11 @@ const btnSalvar = document.querySelector('#salv');
 const formValor = document.querySelector('.formulario');
 let transHistorico = {}
 
-
+/*
 function mostrarPoP(e){
     e.style.display = 'block'; 
 }
+*/
 function esconderPoP(e){
     e.style.display = 'none';
 }
@@ -40,9 +43,7 @@ btnSalvar.addEventListener("click", async (event) => {
     event.preventDefault();
 
     const foru = new FormData(formValor)
-    //console.log(foru)
-    //console.log("ola")
-
+    
     fetch("./tabela.php", {
         method: "POST",
         body: foru
@@ -51,7 +52,7 @@ btnSalvar.addEventListener("click", async (event) => {
     .catch((err) => console.log(err))
 
 
-    const x = document.querySelector('.x');
+    //const x = document.querySelector('.x');
     //x.innerHTML = "ola";
 
     
@@ -61,3 +62,5 @@ btnSalvar.addEventListener("click", async (event) => {
     esconderPoP(fundo);
     
 });
+
+

@@ -1,5 +1,5 @@
-<?php header("Content-type: text/css"); ?>
-@import url(./root.php);
+//<?php header("Content-type: text/css"); ?>
+@import url(./root.css);
 
 #fundo{
     display: none;
