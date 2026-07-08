@@ -1,4 +1,7 @@
-import {mostrarPoP} from './functions.js';
+import {mostrarPoP, 
+        esconderPoP, 
+        zerarOsCampos,
+} from './functions.js';
 //console.log(mostrarPoP())
 
 const fundo = document.querySelector('#fundo')
@@ -7,28 +10,6 @@ const btnCancelar = document.querySelector('#canc');
 const btnSalvar = document.querySelector('#salv');
 const formValor = document.querySelector('.formulario');
 let transHistorico = {}
-
-/*
-function mostrarPoP(e){
-    e.style.display = 'block'; 
-}
-*/
-function esconderPoP(e){
-    e.style.display = 'none';
-}
-    
-function zerarOsCampos(e){
-    const text = e.querySelector('#text').value = '';
-    const number = e.querySelector('#number').value = '';
-    const data = e.querySelector('#data').value = '';
-    var radio1 = e.querySelector('#renda')
-    var radio2 = e.querySelector('#gasto')
-
-    const radio = [radio1,radio2]
- 
-    radio[0].checked == true ? radio[1].checked = true : radio[1].checked = true;
-         
-}
 
 transacao.addEventListener("click", () => {
     mostrarPoP(fundo);
@@ -39,12 +20,12 @@ btnCancelar.addEventListener("click", () => {
 });
 
 
-btnSalvar.addEventListener("click", async (event) => {
+btnSalvar.addEventListener("click", event => {
     event.preventDefault();
 
     const foru = new FormData(formValor)
     
-    fetch("./tabela.php", {
+    fetch("php/fetch.php", {
         method: "POST",
         body: foru
     })
