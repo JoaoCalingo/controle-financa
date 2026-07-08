@@ -1,26 +1,4 @@
-<!--
-<?php
-	require_once 'php/connection.php';
-	require_once 'php/transacao.php';
-	require_once 'php/transacaoDao.php';
-	require_once 'php/saldo.php';
-	require_once 'php/saldoDao.php';
 
-	$sp = new SaldoDao();
-	$saldo = new Saldo();
-
-	$renda = is_array($sp->pegarRenda()) ? array_sum($sp->pegarRenda()) : 0;
-	$gasto = is_array($sp->pegarGasto()) ? array_sum($sp->pegarGasto()) : 0;
-
-
-	$saldo->setTotalRenda($renda);
-	$saldo->setTotalGasto($gasto);
-	$total = $saldo->getTotalRenda() - $saldo->getTotalGasto();
-
-	$saldo->setTotalSaldo($total);
-
-?>
--->
 <!DOCTYPE html>
 <html>
 <head>
@@ -44,7 +22,7 @@
 				</div>
 				
 				<div class="valor">
-					<span class="valores"><?php echo $saldo->getTotalRenda() ;?></span> <span class="moeda">kzs</span>
+					<span class="valores"><!--<?php echo $saldo->getTotalRenda() ;?> --></span> <span class="moeda">kzs</span>
 				</div> 
 
 				<span class="status"></span>
@@ -55,7 +33,7 @@
 				</div>
 				
 				<div class="valor">
-					<span class="valores"><?php echo $saldo->getTotalGasto() ;?></span> <span class="moeda">kzs</span>
+					<span class="valores"><!--<?php echo $saldo->getTotalGasto() ;?> --></span> <span class="moeda">kzs</span>
 				</div> 
 
 				<span class="status"></span>
@@ -85,9 +63,11 @@
 			</div>
 			<hr>
 			<div class="historico">
+				<!--
 				<?php
 					$td = new TransacaoDao();
 				?>
+				-->
 				<table>
 					<thead>
 						<tr>
@@ -100,33 +80,14 @@
 					</thead>
 					<tbody>
 						<span class="x"></span>
-						<?php
-							if($td->read() > 0){
-								foreach($td->read() as $result){
-						?>
+						
 						<tr>
-							<td><?php echo $result['idTransacao']; ?></td>
-							<td><?php echo $result['nomeTransacao']; ?></td>
-							<?php 
-								if ($result['tipoTransacao'] == "Renda"){
-							?>		
-								<td class="valorPositivo"><?php echo $result['quantiaTransacao']; ?></td>
-							<?php
-								}else{
-							?>
-								<td class="valorNegativo"><?php echo $result['quantiaTransacao']; ?></td>
-							<?php
-								} 
-							?>
-							<td><?php echo $result['dataTransacao']; ?></td>
-							<td><a onclick="<?php $td->consulta($result['idTransacao']); ?>"><img src="./img/icon/delete.png" alt="deletar"></a> </td>
+							<td>1</td>
+							<td>compra</td>
+							<td>1500</td>
+							<td>08/07/2026</td>
+							<td><img src="./img/icon/delete.png" alt="deletar"></td>
 						</tr>
-						<?php
-								}
-							}else{
-
-						?>
-
 						<tr>
 							<td>-</td>
 							<td>-</td>
@@ -134,12 +95,6 @@
 							<td>-</td>
 							<td>-</td>
 						</tr>
-
-
-						<?php
-
-							}
-						?>
 					</tbody>
 				</table>
 
