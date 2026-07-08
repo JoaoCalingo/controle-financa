@@ -12,29 +12,15 @@ class TransacaoDao{
 		$stmt->bindValue(2, $ts->getQtd());
 		$stmt->bindValue(3, $ts->getTipo());
 		$stmt->bindValue(4, $ts->getData());
-		
-		//$stmt->execute();
-		//var_dump($stmt->execute());
-		//var_dump($stmt->rowCount());
-		
+
 		if ($stmt->execute()) {
-
-			$sql1 = "SELECT * FROM transacao WHERE 
-			nomeTransacao = ? AND quantiaTransacao = ? AND 
-			tipoTransacao = ? AND dataTransacao = ?";
-
-			$stmt1 = Connect::getCon()->prepare($sql1);
-			$stmt1->bindValue(1, $ts->getNome());
-			$stmt1->bindValue(2, $ts->getQtd());
-			$stmt1->bindValue(3, $ts->getTipo());
-			$stmt1->bindValue(4, $ts->getData());
-			$stmt1->execute();
-
-			if ($stmt1->rowCount() == 1) {
-				return $stmt1->fetchAll(PDO::FETCH_ASSOC);
-			}
+			//sucesso
+			$req = ['status' => 'sucesso', 'msg' => 'Transação Cadastrado'];
+			return $req;
 		}
-		
+		// erro
+		$req = ['status' => 'error', 'msg' => 'Erro ao Cadastrar'];
+		return $req;
 	}
 
 	public function read(){
@@ -54,36 +40,14 @@ class TransacaoDao{
 		$stmt->bindValue(1, $id);
 		if ($stmt->execute()) {
 
-			$sql1 = "SELECT * FROM transacao WHERE idTransacao = ?";
-
-			$stmt1 = Connect::getCon()->prepare($sql1);
-			$stmt1->bindValue(1, $id);
-			$stmt1->execute();
-
-			if ($stmt1->rowCount() == 0) {
-				return "Eliminado com sucesso";
-			}else{
-				return "Erro ao Eliminar";
-			}
-		}else{
-
-			return "Erro !!!";
+			$req = ['status' => 'sucesso', 'msg' => 'Transação Eliminada'];
+			return $req;
 		}
+		// erro
+		$req = ['status' => 'error', 'msg' => 'Erro ao Eliminar'];
+		return $req;
 	}
 
-	public function consulta($id){
-		$sql1 = "SELECT * FROM transacao WHERE idTransacao = ?";
-
-			$stmt1 = Connect::getCon()->prepare($sql1);
-			$stmt1->bindValue(1, $id);
-			$stmt1->execute();
-
-			if ($stmt1->rowCount() == 0) {
-				return "Eliminado com sucesso";
-			}else{
-				return "Erro ao Eliminar";
-			}
-	}
 }
 
 ?>

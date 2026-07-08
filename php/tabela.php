@@ -9,8 +9,6 @@ require_once './transacaoDao.php';
  * Depos levar para o TransacaoDao
  */
 
-echo $_POST['nameTransacao'];
-
 /*
 $ts = new Transacao();
 $ts->setNome($_POST['nameTransacao']);

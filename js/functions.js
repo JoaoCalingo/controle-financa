@@ -13,11 +13,27 @@ export function zerarOsCampos(e){
     const radio = [radio1,radio2]
  
     if (radio[0].checked == true) {
-        radio[1].checked = true
+        radio[0].checked = true
     }else{
-        radio[1].checked = true
+        radio[0].checked = true
     }
         
+}
+export function verificarVazio(e){
+    
+    const text = e.querySelector('#text').value ;
+    const number = e.querySelector('#number').value ;
+    const data = e.querySelector('#data').value;
+
+    if (text === '') {
+        return 'Infome o Nome';
+    }else if (number === '') {
+        return 'Infome a Quantia';
+    }else if (data === '') {
+        return 'Infome a Data';
+    }
+    
+    return 'ok';
 }
 export function pegarosCampos(e){
     const text = e.querySelector('#text').value ;

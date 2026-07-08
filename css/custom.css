@@ -131,3 +131,12 @@ tbody > tr > td > a >img , tbody > tr > td > img{
 .valorNegativo{
     color: var(--color-red-text);
 }
+#msg{
+    position: absolute;
+    top: 30px;
+    right: 20px;
+    background-color: var(--color-white-text);
+    color: var(--color-black-text);
+    padding: 10px 20px;
+    display: none;
+}

@@ -8,7 +8,7 @@
     top: 0;
     width: 100vw;
     height: 100vh;
-    backdrop-filter: blur;
+    /*backdrop-filter: blur;*/
 }
 .center{
     display: flex;
@@ -46,7 +46,12 @@
     align-items: center;
     gap: 20px;
 }
-
+#renda{
+    accent-color: var(--color-green-text);
+}
+#gasto{
+    accent-color: var(--color-red-text);
+}
 .tipoTra > .rend-tra > label{
     color: var(--color-green-text);
     cursor: pointer;
