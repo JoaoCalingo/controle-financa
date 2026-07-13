@@ -8,6 +8,11 @@ class Banco
         return $td->insert($ts);
     }
 
+    public function requisicaoTabela(){
+        $td = new TransacaoDao();
+        return $td->read();
+    }
+
    
 }
 

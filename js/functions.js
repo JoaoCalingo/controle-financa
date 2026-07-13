@@ -9,6 +9,7 @@ export function zerarOsCampos(e){
     const number = e.querySelector('#number').value = '';
     var radio1 = e.querySelector('#renda')
     var radio2 = e.querySelector('#gasto')
+    const data = e.querySelector('#data').value = '';
 
     const radio = [radio1,radio2]
  

@@ -1,4 +1,5 @@
 <?php
+require_once './connection.php';
 
 class TransacaoDao{
 
@@ -15,7 +16,9 @@ class TransacaoDao{
 
 		if ($stmt->execute()) {
 			//sucesso
-			$req = ['status' => 'sucesso', 'msg' => 'Transação Cadastrado'];
+			$req = ['status' => 'sucesso', 'msg' => 'Transação Cadastrada'];
+			
+			//
 			return $req;
 		}
 		// erro

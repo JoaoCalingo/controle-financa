@@ -72,7 +72,7 @@
 							<th></th>
 						</tr>
 					</thead>
-					<tbody>
+					<tbody id="tbody">
 						<tr>
 							<td>1</td>
 							<td>compra</td>
@@ -103,8 +103,8 @@
 
 				<form action="" class="formulario" id="form">
 					<h2>Nova Transação</h2>
-					<input type="text" name="nameTransacao" placeholder="Nome da Transação" id="text">
-					<input type="number" name="qtdTransacao" placeholder="Quantia da Transação" id="number">
+					<input type="text" name="nameTransacao" placeholder="Nome da Transação" id="text" required>
+					<input type="number" name="qtdTransacao" placeholder="Quantia da Transação" id="number" required>
 					<div class="tipoTra">
 						<div class="rend-tra">
 							<input type="radio" name="tipoTransacao" id="renda" class="radio" value="Renda" checked>
@@ -116,7 +116,7 @@
 						</div>
 						
 					</div>
-					<input type="date" name="datatransacao" id="data">
+					<input type="date" name="datatransacao" id="data" required>
 					<div class="btns">
 						<button id="canc">cancelar</button>
 						<button type="submit" id="salv">salvar</button>
@@ -130,6 +130,6 @@
 
 	<div id="msg"></div>
 	<!--JavaScript-->
-	<script type="module" src="js/action.js"></script>
+	<script type="module" src="js/main.js"></script>
 </body>
 </html>

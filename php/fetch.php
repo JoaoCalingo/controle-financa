@@ -1,13 +1,10 @@
 <?php 
-    require_once './connection.php';
+    //importar os documentos necessarios
     require_once './prepare.php';
-    require_once './transacao.php';
     require_once './bancoDao.php';
+
     // Onde vamos tratrar os dados
-
     $prepare = new Preparar();
-
-    //echo $_POST['nameTransacao'];
 
     //if pra validar os Dados do POST
     /*
@@ -22,11 +19,10 @@
 
         //podemos mandar para o banco de dados
         $banco = new Banco();
-        $retorno = $banco->cadastrarTransacao($ts);
-        
-        print_r($retorno);
-        //Enviar requisicao para o JS
-        //echo json_encode($retorno); // enviar array
+        $return = $banco->cadastrarTransacao($ts);
+
+        $return[] = $banco->requisicaoTabela();
+        echo json_encode($return); // enviar para JS como array
     }
     
 

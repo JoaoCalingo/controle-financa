@@ -135,8 +135,9 @@ tbody > tr > td > a >img , tbody > tr > td > img{
     position: absolute;
     top: 30px;
     right: 20px;
-    background-color: var(--color-white-text);
-    color: var(--color-black-text);
+    background-color: var(--color-fundo-pop-pap);
+    color: var(--color-green-text);
     padding: 10px 20px;
+    border: 1px solid var(--color-green-card);
     display: none;
 }

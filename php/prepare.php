@@ -1,5 +1,5 @@
 <?php
-
+require_once './transacao.php';
 
 class Preparar{
 
