@@ -10,14 +10,26 @@
 }
 */
 const tbody = document.getElementById('tbody');
-let imagem = document.createElement('img')
-imagem.src = './img/icon/delete.png'
-let tr = document.createElement('tr')
-let td = document.createElement('td')
 
-export function tabela(){
-    td.textContent = 'valor 1'
-    td.insertBefore(imagem );
-    tr.appendChild(td);
+export function exibirTabela(valor_id, valor_descricao, valor_Quantia, valor_data) {
+
+    let imagem = document.createElement('img')
+    imagem.src = '../img/icon/delete.png'
+    let tr = tbody.insertRow();
+    
+    
+    let td_id = tr.insertCell()
+    let td_descricao = tr.insertCell()
+    let td_valor = tr.insertCell();
+    let td_data = tr.insertCell()
+    let td_delete = tr.insertCell()
+
+    td_id.innerHTML = valor_id;
+    td_descricao.innerHTML = valor_descricao;
+    td_valor.innerHTML = valor_Quantia;
+    td_data.innerHTML = valor_data;
+    td_delete.appendChild(imagem);
+
+
     tbody.appendChild(tr);
 }

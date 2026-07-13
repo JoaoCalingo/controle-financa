@@ -17,6 +17,11 @@ btnCancelar.addEventListener("click", () => {
     functions.esconderPoP(fundo);
 });
 
+const ws = new WebSocket('ws://localhost:8000/')
+
+ws.addEventListener('open', console.log)
+ws.addEventListener('message', console.log)
+
 btnSalvar.addEventListener("click", async (event) => {
     
     event.preventDefault(); // para não Atualizar a página
@@ -40,6 +45,9 @@ btnSalvar.addEventListener("click", async (event) => {
         
         if (dados.status === 'sucesso') {
             actions.mostrarMsg(dados.msg,dados.status);
+            
+           
+
         }else{
             actions.mostrarMsg(dados.msg, dados.status);
         }
@@ -53,9 +61,7 @@ btnSalvar.addEventListener("click", async (event) => {
     
 });
 
-console.log(
-    tabela.tabela()
-);
+
 
 
 
