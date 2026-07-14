@@ -1,26 +1,25 @@
 import * as actions from './action.js';
 import * as functions from './functions.js';
-import * as tabela from './tabela.js';
 
 const fundo = document.querySelector('#fundo')
 const transacao = document.querySelector('#nova-Transacao') 
 const btnCancelar = document.querySelector('#canc');
 const btnSalvar = document.querySelector('#salv');
 const formValor = document.querySelector('.formulario');
-let transHistorico = {}
+const gasto = document.querySelector('#gasto')
+const renda = document.querySelector('#renda')
+const total = document.querySelector('#total')
 
 transacao.addEventListener("click", () => {
+    console.log('link');
+    
     functions.mostrarPoP(fundo);
 });
+
 btnCancelar.addEventListener("click", () => {
     functions.zerarOsCampos(fundo.querySelector('.center .janela .formulario'))
     functions.esconderPoP(fundo);
 });
-
-const ws = new WebSocket('ws://localhost:8000/')
-
-ws.addEventListener('open', console.log)
-ws.addEventListener('message', console.log)
 
 btnSalvar.addEventListener("click", async (event) => {
     
@@ -37,17 +36,12 @@ btnSalvar.addEventListener("click", async (event) => {
         } 
         
         const response = await fetch("php/fetch.php", enviar);
- 
+        
         const dados = await response.json();
 
-        console.log(dados[0]);
-        
-        
         if (dados.status === 'sucesso') {
             actions.mostrarMsg(dados.msg,dados.status);
             
-           
-
         }else{
             actions.mostrarMsg(dados.msg, dados.status);
         }
@@ -60,6 +54,83 @@ btnSalvar.addEventListener("click", async (event) => {
     functions.esconderPoP(fundo);
     
 });
+
+async function carregarTabela(){
+    const response = await fetch("php/tabela.php")
+
+    const dados = await response.json()
+
+    if (dados.length > 0) {
+        const tbody = document.getElementById('tbody');
+        tbody.innerText = ''
+
+        for (let i = 0; i < dados.length; i++) {
+
+            let imagem = document.createElement('img')
+            imagem.src = '../img/icon/delete.png'
+
+            let tr = tbody.insertRow();
+        
+            let td_id = tr.insertCell()
+            let td_descricao = tr.insertCell()
+            let td_valor = tr.insertCell();
+            let td_data = tr.insertCell()
+            let td_delete = tr.insertCell()
+
+            td_id.innerHTML = dados[i]['idTransacao'];
+            td_descricao.innerHTML = dados[i]['nomeTransacao'];
+            if (dados[i]['tipoTransacao'] == "Renda") {
+                td_valor.setAttribute('class','valorPositivo')
+            }else{
+                td_valor.setAttribute('class','valorNegativo')
+            }
+            td_valor.innerHTML = dados[i]['quantiaTransacao'];
+            td_data.innerHTML = dados[i]['dataTransacao'];
+            td_delete.appendChild(imagem);
+
+
+            tbody.appendChild(tr);
+        }
+    }else{
+        const tbody = document.getElementById('tbody');
+        tbody.innerText = ''
+
+        for (let i = 0; i < 1; i++) {
+            let tr = tbody.insertRow();
+        
+            let td_id = tr.insertCell()
+            let td_descricao = tr.insertCell()
+            let td_valor = tr.insertCell();
+            let td_data = tr.insertCell()
+            let td_delete = tr.insertCell()
+
+            td_id.innerHTML = "-";
+            td_descricao.innerHTML = "-";
+            td_valor.innerHTML = "-";
+            td_data.innerHTML = "-";
+            td_delete.innerHTML = "-";
+
+
+            tbody.appendChild(tr);
+        }
+    }
+}
+
+async function carregarStatus(){
+   
+    const response = await fetch("php/status.php")
+    const dados = await response.json()
+
+    //console.log(dados);
+    renda.innerHTML = dados['renda'];
+    gasto.innerHTML = dados['gasto'];
+    total.innerHTML = dados['saldo'];
+}
+
+setInterval(() => {
+    carregarTabela()
+    carregarStatus()
+}, 3000);
 
 
 

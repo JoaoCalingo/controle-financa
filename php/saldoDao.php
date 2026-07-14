@@ -1,4 +1,7 @@
 <?php
+
+	require_once './connection.php';
+
 	class SaldoDao{
 
 		public function pegarRenda(){

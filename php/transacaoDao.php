@@ -17,8 +17,6 @@ class TransacaoDao{
 		if ($stmt->execute()) {
 			//sucesso
 			$req = ['status' => 'sucesso', 'msg' => 'Transação Cadastrada'];
-			
-			//
 			return $req;
 		}
 		// erro
@@ -27,13 +25,17 @@ class TransacaoDao{
 	}
 
 	public function read(){
-		$sql = "SELECT * FROM transacao ";
+		$sql = "SELECT * FROM transacao";
 		$stmt = Connect::getCon()->prepare($sql);
 		$stmt->execute();
 
 		//var_dump($stmt->rowCount());
 		if ($stmt->rowCount() > 0) {
-			return $stmt->fetchAll(PDO::FETCH_ASSOC);
+			$result = $stmt->fetchAll(PDO::FETCH_ASSOC);
+			return $result;
+		}else{
+			$req = ['status' => 'error', 'msg' => 'Não exite Transação'];
+			return $req;
 		}
 	}
 
