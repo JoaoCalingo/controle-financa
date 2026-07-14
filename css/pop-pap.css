@@ -1,3 +1,4 @@
+/*<?php header("Content-type: text/css"); ?>*/
 @import url(./root.css);
 
 #fundo{
@@ -7,7 +8,7 @@
     top: 0;
     width: 100vw;
     height: 100vh;
-    backdrop-filter: blur;
+    /*backdrop-filter: blur;*/
 }
 .center{
     display: flex;
@@ -45,7 +46,12 @@
     justify-content: flex-start;
     gap: 20px;
 }
-
+#renda_R{
+    accent-color: var(--color-green-text);
+}
+#gasto_G{
+    accent-color: var(--color-red-text);
+}
 .tipoTra > .rend-tra > label{
     color: var(--color-green-text);
     cursor: pointer;

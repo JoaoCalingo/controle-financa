@@ -1,3 +1,4 @@
+/*<?php header("Content-type: text/css"); ?>*/
 @import url(./root.css);
 @import url(./pop-pap.css);
 
@@ -92,6 +93,10 @@
     text-decoration: underline;
     
 }
+.pesqui > input{
+    padding: 5px;
+    border: none;
+}
 .historico{
     display: flex;
     flex-direction: column;
@@ -119,13 +124,24 @@ thead > tr > th{
 tbody > tr > td{
     text-align: center;
 }
-tbody > tr > td > img{
+tbody > tr > td > a >img , tbody > tr > td > img{
     width: 25px;
     cursor: pointer;
 }
+
 .valorPositivo{
     color: var(--color-green-text);
 }
 .valorNegativo{
     color: var(--color-red-text);
+}
+#msg{
+    position: absolute;
+    top: 30px;
+    right: 20px;
+    background-color: var(--color-fundo-pop-pap);
+    color: var(--color-green-text);
+    padding: 10px 20px;
+    border: 1px solid var(--color-green-card);
+    display: none;
 }
