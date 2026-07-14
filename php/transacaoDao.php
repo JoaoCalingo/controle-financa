@@ -39,6 +39,22 @@ class TransacaoDao{
 		}
 	}
 
+	public function pesca($valor){
+		$sql = "SELECT * FROM transacao WHERE nomeTransacao LIKE ?";
+		$stmt = Connect::getCon()->prepare($sql);
+		$stmt->bindValue(1, $valor);
+		$stmt->execute();
+
+		//var_dump($stmt->rowCount());
+		if ($stmt->rowCount() > 0) {
+			$result = $stmt->fetchAll(PDO::FETCH_ASSOC);
+			return $result;
+		}else{
+			$req = ['status' => 'error', 'msg' => 'Não exite Transação'];
+			return $req;
+		}
+	}
+
 	public function delete($id){
 		$sql = "DELETE FROM transacao WHERE idTransacao = ?";
 		$stmt = Connect::getCon()->prepare($sql);

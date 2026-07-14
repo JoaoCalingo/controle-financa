@@ -13,6 +13,11 @@ class Banco
         return $td->read();
     }
 
+    public function pesquisa($valor){
+        $td = new TransacaoDao();
+        return $td->pesca($valor);
+    }
+
    
 }
 

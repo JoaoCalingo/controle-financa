@@ -7,11 +7,13 @@ export function esconderPoP(e){
 export function zerarOsCampos(e){
     const text = e.querySelector('#text').value = '';
     const number = e.querySelector('#number').value = '';
-    var radio1 = e.querySelector('#renda')
-    var radio2 = e.querySelector('#gasto')
+    var radio1 = e.querySelector('#renda_R')
+    var radio2 = e.querySelector('#gasto_G')
     const data = e.querySelector('#data').value = '';
 
     const radio = [radio1,radio2]
+    console.log(radio);
+    
  
     if (radio[0].checked == true) {
         radio[0].checked = true

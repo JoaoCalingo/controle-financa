@@ -57,7 +57,7 @@
 					<a href="#" class="trans" id="nova-Transacao">Nova Transação</a>
 				</div>
 				<div class="pesqui">
-					<input type="text" name="pesquisa" placeholder="pesquisar aqui">
+					<input type="text" name="pesquisa" placeholder="pesquisar aqui" id="pq">
 				</div>
 			</div>
 			<hr>
@@ -96,20 +96,20 @@
 
 				<form action="" class="formulario" id="form">
 					<h2>Nova Transação</h2>
-					<input type="text" name="nameTransacao" placeholder="Nome da Transação" id="text" required>
-					<input type="number" name="qtdTransacao" placeholder="Quantia da Transação" id="number" required>
+					<input type="text" name="nameTransacao" placeholder="Nome da Transação" id="text">
+					<input type="number" name="qtdTransacao" placeholder="Quantia da Transação" id="number">
 					<div class="tipoTra">
 						<div class="rend-tra">
-							<input type="radio" name="tipoTransacao" id="renda" class="radio" value="Renda" checked>
-							<label for="renda">Renda</label>
+							<input type="radio" name="tipoTransacao" id="renda_R" class="radio" value="Renda" checked>
+							<label for="renda_R">Renda</label>
 						</div>
 						<div class="gast-tra">
-							<input type="radio" name="tipoTransacao" id="gasto" class="radio" value="Gasto">
-							<label for="gasto">Gasto</label>
+							<input type="radio" name="tipoTransacao" id="gasto_G" class="radio" value="Gasto">
+							<label for="gasto_G">Gasto</label>
 						</div>
 						
 					</div>
-					<input type="date" name="datatransacao" id="data" required>
+					<input type="date" name="datatransacao" id="data">
 					<div class="btns">
 						<button id="canc">cancelar</button>
 						<button type="submit" id="salv">salvar</button>

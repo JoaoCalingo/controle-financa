@@ -46,10 +46,10 @@
     align-items: center;
     gap: 20px;
 }
-#renda{
+#renda_R{
     accent-color: var(--color-green-text);
 }
-#gasto{
+#gasto_G{
     accent-color: var(--color-red-text);
 }
 .tipoTra > .rend-tra > label{

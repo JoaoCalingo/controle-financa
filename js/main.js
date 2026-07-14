@@ -16,7 +16,8 @@ transacao.addEventListener("click", () => {
     functions.mostrarPoP(fundo);
 });
 
-btnCancelar.addEventListener("click", () => {
+btnCancelar.addEventListener("click", (event) => {
+    event.preventDefault();
     functions.zerarOsCampos(fundo.querySelector('.center .janela .formulario'))
     functions.esconderPoP(fundo);
 });
@@ -56,7 +57,21 @@ btnSalvar.addEventListener("click", async (event) => {
 });
 
 async function carregarTabela(){
-    const response = await fetch("php/tabela.php")
+
+    let response = await fetch("php/tabela.php")
+    const input = document.querySelector('#pq');
+    if (input.value != '') {
+        const data = new FormData();
+
+        data.append("pesquisa",input.value)
+        console.log(data)
+        const enviar = {
+            method: 'POST',
+            body: data
+        }
+
+        response = await fetch("php/tabela.php",enviar)
+    }
 
     const dados = await response.json()
 
@@ -127,11 +142,12 @@ async function carregarStatus(){
     total.innerHTML = dados['saldo'];
 }
 
-setInterval(() => {
-    carregarTabela()
-    carregarStatus()
-}, 3000);
 
+
+setInterval(() => {
+carregarTabela()
+carregarStatus()
+}, 1000);
 
 
 
