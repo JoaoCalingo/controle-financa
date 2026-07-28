@@ -10,6 +10,7 @@ const gasto = document.querySelector('#gasto')
 const renda = document.querySelector('#renda')
 const total = document.querySelector('#total')
 
+
 transacao.addEventListener("click", () => {
     console.log('link');
     
@@ -145,8 +146,9 @@ async function carregarStatus(){
 
 
 setInterval(() => {
-carregarTabela()
-carregarStatus()
+    carregarStatus()
+    carregarTabela()
+
 }, 1000);
 
 
