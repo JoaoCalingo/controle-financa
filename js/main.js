@@ -57,6 +57,8 @@ btnSalvar.addEventListener("click", async (event) => {
     
 });
 
+//let bots = [];
+
 async function carregarTabela(){
 
     let response = await fetch("php/tabela.php")
@@ -75,6 +77,14 @@ async function carregarTabela(){
     }
 
     const dados = await response.json()
+ /* 
+
+    for (let i = 0; i < dados.length; i++) {
+        if (!bots.includes(dados[i])) {
+            bots.push(dados[i]);
+        }
+    }
+        */
 
     if (dados.length > 0) {
         const tbody = document.getElementById('tbody');
@@ -84,6 +94,8 @@ async function carregarTabela(){
 
             let imagem = document.createElement('img')
             imagem.src = '../img/icon/delete.png'
+            imagem.setAttribute('id', dados[i]['nomeTransacao'])
+
 
             let tr = tbody.insertRow();
         
@@ -146,10 +158,17 @@ async function carregarStatus(){
 
 
 setInterval(() => {
+<<<<<<< HEAD
     carregarStatus()
     carregarTabela()
 
 }, 1000);
+=======
+    carregarTabela()
+    carregarStatus()
+   // console.log(bots);
+}, 5000);
+>>>>>>> fox
 
 
 
