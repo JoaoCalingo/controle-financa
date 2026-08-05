@@ -161,30 +161,22 @@ setInterval(() => {
     
     if (delet.tbody.getElementsByTagName('tr').length > 1) {
        pegarColi()
-    
+        //console.log(delet.trLinha);
+        
     }
 }, 1000);
 
 function pegarColi() {
 
-    let arrayL = [];
-    
-
-    for(let i in delet.trLinha){
-        arrayL.push(delet.trLinha[i])
-    }
-
-    for (let i in arrayL) {
-        
-        console.log(arrayL[i].innerHTML);
-        
-
-        
+    for (let i in delet.trLinha) {
+ 
         //.getElementsByTagName('td')[4].innerHTML;
         //td.push();
-        let tdF = arrayL[i];
-        let tdD = tdF.getElementsByTagName('td')
-        console.log(tdD);
+        
+        console.log(delet.trLinha[i]);
+        let elemento = delet.trLinha[i];
+        console.log(elemento.innerHTML)
+        
         
     }
 }
