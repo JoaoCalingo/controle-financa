@@ -1,5 +1,9 @@
 import * as actions from './action.js';
 import * as functions from './functions.js';
+import * as delet from './delete.js';
+
+
+
 
 const fundo = document.querySelector('#fundo')
 const transacao = document.querySelector('#nova-Transacao') 
@@ -57,8 +61,6 @@ btnSalvar.addEventListener("click", async (event) => {
     
 });
 
-//let bots = [];
-
 async function carregarTabela(){
 
     let response = await fetch("php/tabela.php")
@@ -67,7 +69,7 @@ async function carregarTabela(){
         const data = new FormData();
 
         data.append("pesquisa",input.value)
-        console.log(data)
+        
         const enviar = {
             method: 'POST',
             body: data
@@ -77,15 +79,9 @@ async function carregarTabela(){
     }
 
     const dados = await response.json()
- /* 
 
-    for (let i = 0; i < dados.length; i++) {
-        if (!bots.includes(dados[i])) {
-            bots.push(dados[i]);
-        }
-    }
-        */
 
+    
     if (dados.length > 0) {
         const tbody = document.getElementById('tbody');
         tbody.innerText = ''
@@ -94,7 +90,7 @@ async function carregarTabela(){
 
             let imagem = document.createElement('img')
             imagem.src = '../img/icon/delete.png'
-            imagem.setAttribute('id', dados[i]['nomeTransacao'])
+            imagem.setAttribute('id', dados[i]['idTransacao'])
 
 
             let tr = tbody.insertRow();
@@ -157,18 +153,47 @@ async function carregarStatus(){
 
 
 
-setInterval(() => {
-<<<<<<< HEAD
-    carregarStatus()
-    carregarTabela()
 
-}, 1000);
-=======
-    carregarTabela()
+
+setInterval(() => {
     carregarStatus()
-   // console.log(bots);
-}, 5000);
->>>>>>> fox
+    carregarTabela()
+    
+    if (delet.tbody.getElementsByTagName('tr').length > 1) {
+       pegarColi()
+    
+    }
+}, 1000);
+
+function pegarColi() {
+
+    let arrayL = [];
+    
+
+    for(let i in delet.trLinha){
+        arrayL.push(delet.trLinha[i])
+    }
+
+    for (let i in arrayL) {
+        
+        console.log(arrayL[i].innerHTML);
+        
+
+        
+        //.getElementsByTagName('td')[4].innerHTML;
+        //td.push();
+        let tdF = arrayL[i];
+        let tdD = tdF.getElementsByTagName('td')
+        console.log(tdD);
+        
+    }
+}
+
+
+
+
+
+//// Mauro fox
 
 
 
