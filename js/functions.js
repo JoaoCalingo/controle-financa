@@ -15,9 +15,7 @@ export function zerarOsCampos(e){
     const data = e.querySelector('#data').value = '';
 
     const radio = [radio1,radio2]
-    console.log(radio);
     
- 
     if (radio[0].checked == true) {
         radio[0].checked = true
     }else{
@@ -43,6 +41,7 @@ export function verificarVazio(e){
     return 'ok';
 }
 
+
 export function pegarosCampos(e){
     const text = e.querySelector('#text').value ;
     const number = e.querySelector('#number').value ;
@@ -54,18 +53,6 @@ export function pegarosCampos(e){
     var verdade;
     radio[0].checked == true ? verdade = radio[0] : verdade = radio[1];
     
-    return criarObjecto(text,number,verdade.id,data);
-}
-
-export function criarObjecto(nome,valor,tipo,data){
-    var historico = {
-        nome: nome,
-        quantia: valor,
-        tipo: tipo,
-        data: data
-    } 
-    
-    return historico;
 }
 
 export function tabelaVazia(tbody){

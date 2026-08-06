@@ -20,7 +20,7 @@ export function mostrarMsg(texto , status){
 }
 
 //funcao pra carregar o status
-export async function carregarStatus(){
+async function carregarStatus(){
    
     const response = await fetch("php/status.php")
     const dados = await response.json()
@@ -63,6 +63,8 @@ export async function carregarTabela(){
 
         functions.tabelaVazia(tbody);
     }
+
+    carregarStatus()
 }
 
 

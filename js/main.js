@@ -14,8 +14,6 @@ const total = document.querySelector('#total')
 
 
 transacao.addEventListener("click", () => {
-    console.log('link');
-    
     functions.mostrarPoP(fundo);
 });
 
@@ -66,9 +64,7 @@ delet.tbody.addEventListener('click', async function (e){
         const tr = e.target.closest('tr');
         const id = tr.dataset.id;
 
-        let respost = confirm('Deseja mesmo Eliminar o a Transação '+id)
-
-        console.log(respost)
+        let respost = confirm('Deseja Eliminar a Transação '+id)
 
         if (respost) {
             
@@ -98,9 +94,7 @@ delet.tbody.addEventListener('click', async function (e){
 })
 
 setInterval(() => {
-    actions.carregarStatus()
     actions.carregarTabela()
-    
-}, 2000);
+}, 1000);
 
 //// Mauro fox
