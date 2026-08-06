@@ -61,125 +61,33 @@ btnSalvar.addEventListener("click", async (event) => {
     
 });
 
-async function carregarTabela(){
+const input = document.querySelector('#pq');
+input.addEventListener('keyup', ()=>{
 
-    let response = await fetch("php/tabela.php")
-    const input = document.querySelector('#pq');
-    if (input.value != '') {
-        const data = new FormData();
+    console.log(input.value)
 
-        data.append("pesquisa",input.value)
+})
+
+delet.tbody.addEventListener('click', function (e){
+
+    if (e.target.classList.contains('icon-delete')) {
         
-        const enviar = {
-            method: 'POST',
-            body: data
-        }
+        const tr = e.target.closest('tr');
+        const id = tr.dataset.id;
+        
+        console.log('id '+id);
 
-        response = await fetch("php/tabela.php",enviar)
     }
 
-    const dados = await response.json()
-
-
-    
-    if (dados.length > 0) {
-        const tbody = document.getElementById('tbody');
-        tbody.innerText = ''
-
-        for (let i = 0; i < dados.length; i++) {
-
-            let imagem = document.createElement('img')
-            imagem.src = '../img/icon/delete.png'
-            imagem.setAttribute('id', dados[i]['idTransacao'])
-
-
-            let tr = tbody.insertRow();
-        
-            let td_id = tr.insertCell()
-            let td_descricao = tr.insertCell()
-            let td_valor = tr.insertCell();
-            let td_data = tr.insertCell()
-            let td_delete = tr.insertCell()
-
-            td_id.innerHTML = dados[i]['idTransacao'];
-            td_descricao.innerHTML = dados[i]['nomeTransacao'];
-            if (dados[i]['tipoTransacao'] == "Renda") {
-                td_valor.setAttribute('class','valorPositivo')
-            }else{
-                td_valor.setAttribute('class','valorNegativo')
-            }
-            td_valor.innerHTML = dados[i]['quantiaTransacao'];
-            td_data.innerHTML = dados[i]['dataTransacao'];
-            td_delete.appendChild(imagem);
-
-
-            tbody.appendChild(tr);
-        }
-    }else{
-        const tbody = document.getElementById('tbody');
-        tbody.innerText = ''
-
-        for (let i = 0; i < 1; i++) {
-            let tr = tbody.insertRow();
-        
-            let td_id = tr.insertCell()
-            let td_descricao = tr.insertCell()
-            let td_valor = tr.insertCell();
-            let td_data = tr.insertCell()
-            let td_delete = tr.insertCell()
-
-            td_id.innerHTML = "-";
-            td_descricao.innerHTML = "-";
-            td_valor.innerHTML = "-";
-            td_data.innerHTML = "-";
-            td_delete.innerHTML = "-";
-
-
-            tbody.appendChild(tr);
-        }
-    }
-}
-
-async function carregarStatus(){
-   
-    const response = await fetch("php/status.php")
-    const dados = await response.json()
-
-    //console.log(dados);
-    renda.innerHTML = dados['renda'];
-    gasto.innerHTML = dados['gasto'];
-    total.innerHTML = dados['saldo'];
-}
-
-
-
-
+})
 
 setInterval(() => {
-    carregarStatus()
-    carregarTabela()
+    actions.carregarStatus()
+    actions.carregarTabela()
     
-    if (delet.tbody.getElementsByTagName('tr').length > 1) {
-       pegarColi()
-        //console.log(delet.trLinha);
-        
-    }
-}, 1000);
+}, 3000);
 
-function pegarColi() {
 
-    for (let i in delet.trLinha) {
- 
-        //.getElementsByTagName('td')[4].innerHTML;
-        //td.push();
-        
-        console.log(delet.trLinha[i]);
-        let elemento = delet.trLinha[i];
-        console.log(elemento.innerHTML)
-        
-        
-    }
-}
 
 
 

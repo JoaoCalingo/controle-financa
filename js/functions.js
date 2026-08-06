@@ -61,3 +61,58 @@ export function criarObjecto(nome,valor,tipo,data){
     
     return historico;
 }
+
+export function tabelaVazia(tbody){
+    for (let i = 0; i < 1; i++) {
+        let tr = tbody.insertRow();
+    
+        let td_id = tr.insertCell()
+        let td_descricao = tr.insertCell()
+        let td_valor = tr.insertCell();
+        let td_data = tr.insertCell()
+        let td_delete = tr.insertCell()
+
+        td_id.innerHTML = "-";
+        td_descricao.innerHTML = "-";
+        td_valor.innerHTML = "-";
+        td_data.innerHTML = "-";
+        td_delete.innerHTML = "-";
+
+
+        tbody.appendChild(tr);
+    }
+}
+
+export function conteudoTabela(tbody,dados){
+    for (let i = 0; i < dados.length; i++) {
+    
+        let imagem = document.createElement('img')
+        imagem.src = '../img/icon/delete.png'
+        imagem.setAttribute('class', 'icon-delete')
+        
+        //dados[i]['idTransacao']
+
+        let tr = tbody.insertRow();
+        tr.setAttribute('data-id', dados[i]['idTransacao'])
+    
+        let td_id = tr.insertCell()
+        let td_descricao = tr.insertCell()
+        let td_valor = tr.insertCell();
+        let td_data = tr.insertCell()
+        let td_delete = tr.insertCell()
+
+        td_id.innerHTML = dados[i]['idTransacao'];
+        td_descricao.innerHTML = dados[i]['nomeTransacao'];
+        if (dados[i]['tipoTransacao'] == "Renda") {
+            td_valor.setAttribute('class','valorPositivo')
+        }else{
+            td_valor.setAttribute('class','valorNegativo')
+        }
+        td_valor.innerHTML = dados[i]['quantiaTransacao'];
+        td_data.innerHTML = dados[i]['dataTransacao'];
+        td_delete.appendChild(imagem);
+
+
+        tbody.appendChild(tr);
+    }
+}
