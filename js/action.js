@@ -14,13 +14,12 @@ export function mostrarMsg(texto , status){
         elemento.style.borderColor = 'var(--color-red-card)'
     }
     elemento.style.display = 'block';
-    
     setTimeout(() => {
         elemento.style.display = 'none';
     }, 5000);
 }
 
-//função pra carregar o status
+//funcao pra carregar o status
 export async function carregarStatus(){
    
     const response = await fetch("php/status.php")
@@ -31,22 +30,36 @@ export async function carregarStatus(){
     total.innerHTML = dados['saldo'];
 }
 
-//função para carregar a tabela
 export async function carregarTabela(){
 
     let response = await fetch("php/tabela.php")
+
+    const input = document.querySelector('#pq');
+    
+    if (input.value != '') {
+        const data = new FormData();
+
+        data.append("pesquisa",input.value)
+        
+        const enviar = {
+            method: 'POST',
+            body: data
+        }
+
+        response = await fetch("php/tabela.php",enviar)
+    }
+    
     const dados = await response.json()
+
 
     const tbody = document.getElementById('tbody');
     tbody.innerText = ''
 
-    if (dados.length > 0) { 
-        // se a tabela tiver conteudo
+    if (dados.length > 0) { // se a tabela tiver conteudo
        
         functions.conteudoTabela(tbody,dados);
         
-    }else{ 
-        //se a tabela estiver vazia
+    }else{ //se a tabela estiver vazia
 
         functions.tabelaVazia(tbody);
     }

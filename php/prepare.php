@@ -3,17 +3,6 @@ require_once './transacao.php';
 
 class Preparar{
 
-    public function forNome($valor){
-        
-        $padrao = "/^[A-Za-z0-9]+$/";
-
-        if (preg_match($padrao, $valor)) {
-            return 'valido';
-        }else{
-            return 'invalido';
-        }
-    }
-
     public function forQtd($valor){
         
         $padrao = "/^[0-9]+$/";

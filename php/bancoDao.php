@@ -18,6 +18,11 @@ class Banco
         return $td->pesca($valor);
     }
 
+    public function deletar($valor){
+        $td = new TransacaoDao();
+        return $td->delete($valor);
+    }
+
    
 }
 

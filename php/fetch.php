@@ -7,7 +7,7 @@
     $prepare = new Preparar();
 
     //if pra validar os Dados do POST
-    if ($prepare->forNome($_POST['nameTransacao']) == 'valido' && $prepare->forQtd($_POST['qtdTransacao']) == 'valido') {
+    if ($prepare->forQtd($_POST['qtdTransacao']) == 'valido') {
         
         //Pegar os POST e colocar no set
         $ts = $prepare->settar();

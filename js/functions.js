@@ -1,9 +1,12 @@
+
 export function mostrarPoP(e){
     e.style.display = 'block'; 
 }
+
 export function esconderPoP(e){
     e.style.display = 'none';
 }
+
 export function zerarOsCampos(e){
     const text = e.querySelector('#text').value = '';
     const number = e.querySelector('#number').value = '';
@@ -22,6 +25,7 @@ export function zerarOsCampos(e){
     }
         
 }
+
 export function verificarVazio(e){
     
     const text = e.querySelector('#text').value ;
@@ -38,6 +42,7 @@ export function verificarVazio(e){
     
     return 'ok';
 }
+
 export function pegarosCampos(e){
     const text = e.querySelector('#text').value ;
     const number = e.querySelector('#number').value ;
@@ -51,6 +56,7 @@ export function pegarosCampos(e){
     
     return criarObjecto(text,number,verdade.id,data);
 }
+
 export function criarObjecto(nome,valor,tipo,data){
     var historico = {
         nome: nome,

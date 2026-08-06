@@ -3,8 +3,6 @@ import * as functions from './functions.js';
 import * as delet from './delete.js';
 
 
-
-
 const fundo = document.querySelector('#fundo')
 const transacao = document.querySelector('#nova-Transacao') 
 const btnCancelar = document.querySelector('#canc');
@@ -61,22 +59,61 @@ btnSalvar.addEventListener("click", async (event) => {
     
 });
 
-const input = document.querySelector('#pq');
-input.addEventListener('keyup', ()=>{
-
-    console.log(input.value)
-
-})
-
-delet.tbody.addEventListener('click', function (e){
+delet.tbody.addEventListener('click', async function (e){
 
     if (e.target.classList.contains('icon-delete')) {
         
         const tr = e.target.closest('tr');
         const id = tr.dataset.id;
-        
-        console.log('id '+id);
 
+        let respost = confirm('Deseja mesmo Eliminar o a Transação '+id)
+
+        console.log(respost)
+
+        if (respost) {
+            
+            const valor = new FormData();
+
+            valor.append("id",id)
+
+            const enviar = {
+                method: "POST",
+                body: valor
+            } 
+
+            const response = await fetch("php/delete.php", enviar);
+            
+            const dados = await response.json();
+
+            if (dados.status === 'sucesso') {
+                actions.mostrarMsg(dados.msg,dados.status);
+                
+            }else{
+                actions.mostrarMsg(dados.msg, dados.status);
+            }
+        }
+        /*
+        const valor = new FormData();
+
+        valor.append("id",id)
+
+        const enviar = {
+            method: "POST",
+            body: valor
+        } 
+
+        const response = await fetch("php/delete.php", enviar);
+        
+        const dados = await response.json();
+
+        if (dados.status === 'sucesso') {
+            actions.mostrarMsg(dados.msg,dados.status);
+            
+        }else{
+            actions.mostrarMsg(dados.msg, dados.status);
+        }
+        */
+        
     }
 
 })
@@ -85,7 +122,7 @@ setInterval(() => {
     actions.carregarStatus()
     actions.carregarTabela()
     
-}, 3000);
+}, 2000);
 
 
 
