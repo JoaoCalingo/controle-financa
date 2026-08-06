@@ -92,27 +92,6 @@ delet.tbody.addEventListener('click', async function (e){
                 actions.mostrarMsg(dados.msg, dados.status);
             }
         }
-        /*
-        const valor = new FormData();
-
-        valor.append("id",id)
-
-        const enviar = {
-            method: "POST",
-            body: valor
-        } 
-
-        const response = await fetch("php/delete.php", enviar);
-        
-        const dados = await response.json();
-
-        if (dados.status === 'sucesso') {
-            actions.mostrarMsg(dados.msg,dados.status);
-            
-        }else{
-            actions.mostrarMsg(dados.msg, dados.status);
-        }
-        */
         
     }
 
@@ -124,14 +103,4 @@ setInterval(() => {
     
 }, 2000);
 
-
-
-
-
-
-
 //// Mauro fox
-
-
-
-
