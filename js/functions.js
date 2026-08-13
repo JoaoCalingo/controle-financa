@@ -30,14 +30,12 @@ export function limitarInputData(input){
     const ano = hoje.getFullYear();
     //console.log(hoje.toISOString().split("T")[0]);
     //console.log(ano);
-    
 
     input.min = `{ano}-01-01`;
     input.max = hoje.toISOString().split("T")[0]
-    
-
 }
 //.split("T")[0]
+
 export function verificarVazio(e){
     
     const text = e.querySelector('#text').value ;
@@ -93,9 +91,20 @@ export function tabelaVazia(tbody){
 export function conteudoTabela(tbody,dados){
     for (let i = 0; i < dados.length; i++) {
     
-        let imagem = document.createElement('img')
-        imagem.src = '../img/icon/delete.png'
-        imagem.setAttribute('class', 'icon-delete')
+        let div = document.createElement('div')
+
+        let imagem1 = document.createElement('img')
+        let imagem2 = document.createElement('img')
+        let imagem3 = document.createElement('img')
+
+        imagem1.src = '../img/icon/view.png'
+        imagem1.setAttribute('class', 'icon-view')
+
+        imagem2.src = '../img/icon/edit.png'
+        imagem3.setAttribute('class', 'icon-edit')
+
+        imagem3.src = '../img/icon/delete.png'
+        imagem3.setAttribute('class', 'icon-delete')
         
         //dados[i]['idTransacao']
 
@@ -106,7 +115,7 @@ export function conteudoTabela(tbody,dados){
         let td_descricao = tr.insertCell()
         let td_valor = tr.insertCell();
         let td_data = tr.insertCell()
-        let td_delete = tr.insertCell()
+        let td_acao = tr.insertCell()
 
         td_id.innerHTML = dados[i]['idTransacao'];
         td_descricao.innerHTML = dados[i]['nomeTransacao'];
@@ -117,8 +126,12 @@ export function conteudoTabela(tbody,dados){
         }
         td_valor.innerHTML = dados[i]['quantiaTransacao'];
         td_data.innerHTML = dados[i]['dataTransacao'];
-        td_delete.appendChild(imagem);
 
+        div.appendChild(imagem1)
+        div.appendChild(imagem2)
+        div.appendChild(imagem3)
+
+        td_acao.appendChild(div);
 
         tbody.appendChild(tr);
     }

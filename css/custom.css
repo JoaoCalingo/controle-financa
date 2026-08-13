@@ -116,15 +116,27 @@ tr{
     background-color: var(--color-black-text);
 }
 td,th{
-    padding: 10px 10px;
+    padding: 5px;
 }
 thead > tr > th{
     text-align: center;
 }
 tbody > tr > td{
     text-align: center;
+    
 }
-tbody > tr > td > a >img , tbody > tr > td > img{
+tbody > tr > td:last-child{
+    text-align: start;
+    gap: 20px;
+}
+tbody > tr > td > div {
+    display: flex;
+    
+    justify-content: space-around;
+    align-items: center;
+    
+}
+tbody > tr > td > div > img{
     width: 25px;
     cursor: pointer;
 }
