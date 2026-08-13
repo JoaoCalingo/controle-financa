@@ -21,6 +21,8 @@ transacao.addEventListener("click", () => {
     functions.mostrarPoP(fundo);
 });
 
+
+
 btnCancelar.addEventListener("click", (event) => {
     event.preventDefault();
     functions.zerarOsCampos(fundo.querySelector('.center .janela .formulario'))
@@ -64,36 +66,14 @@ btnSalvar.addEventListener("click", async (event) => {
 delet.tbody.addEventListener('click', async function (e){
 
     if (e.target.classList.contains('icon-delete')) {
+        functions.eliminar(e)
+    }else if(e.target.classList.contains('icon-view')){
+        alert("View")
         
-        const tr = e.target.closest('tr');
-        const id = tr.dataset.id;
-
-        let respost = confirm('Deseja Eliminar a Transação '+id)
-
-        if (respost) {
-            
-            const valor = new FormData();
-
-            valor.append("id",id)
-
-            const enviar = {
-                method: "POST",
-                body: valor
-            } 
-
-            const response = await fetch("php/delete.php", enviar);
-            
-            const dados = await response.json();
-
-            if (dados.status === 'sucesso') {
-                actions.mostrarMsg(dados.msg,dados.status);
-                
-            }else{
-                actions.mostrarMsg(dados.msg, dados.status);
-            }
-        }
-        
+    }else if(e.target.classList.contains('icon-edit')){
+        alert("edit")
     }
+
 
 })
 

@@ -1,0 +1,25 @@
+@import url(./root.css);
+
+#fundo-view{
+    display: none;
+    background-color: var(--color-fundo-pop-pap);
+    position: absolute;
+    top: 0;
+    width: 100vw;
+    height: 100vh;
+    /*backdrop-filter: blur;*/
+}
+.center{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100vw;
+    height: 100vh;
+}
+.janela{
+    background-color: var(--color-pop-pap);
+    padding: 20px 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}

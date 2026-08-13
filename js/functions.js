@@ -136,3 +136,34 @@ export function conteudoTabela(tbody,dados){
         tbody.appendChild(tr);
     }
 }
+
+export function eliminar(e){
+
+    const tr = e.target.closest('tr');
+    const id = tr.dataset.id;
+
+    let respost = confirm('Deseja Eliminar a Transação '+id)
+
+    if (respost) {
+        
+        const valor = new FormData();
+
+        valor.append("id",id)
+
+        const enviar = {
+            method: "POST",
+            body: valor
+        } 
+
+        const response = await fetch("php/delete.php", enviar);
+        
+        const dados = await response.json();
+
+        if (dados.status === 'sucesso') {
+            actions.mostrarMsg(dados.msg,dados.status);
+            
+        }else{
+            actions.mostrarMsg(dados.msg, dados.status);
+        }
+    }
+}
