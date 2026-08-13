@@ -101,7 +101,7 @@ export function conteudoTabela(tbody,dados){
         imagem1.setAttribute('class', 'icon-view')
 
         imagem2.src = '../img/icon/edit.png'
-        imagem3.setAttribute('class', 'icon-edit')
+        imagem2.setAttribute('class', 'icon-edit')
 
         imagem3.src = '../img/icon/delete.png'
         imagem3.setAttribute('class', 'icon-delete')
@@ -137,7 +137,7 @@ export function conteudoTabela(tbody,dados){
     }
 }
 
-export function eliminar(e){
+export async function eliminar(e){
 
     const tr = e.target.closest('tr');
     const id = tr.dataset.id;

@@ -9,17 +9,55 @@
     height: 100vh;
     /*backdrop-filter: blur;*/
 }
+
 .center{
     display: flex;
     align-items: center;
     justify-content: center;
     width: 100vw;
     height: 100vh;
+    
 }
-.janela{
+
+.janela2{
     background-color: var(--color-pop-pap);
     padding: 20px 10px;
     display: flex;
     flex-direction: column;
     gap: 20px;
+    width: 100%;
+    height: 100%;
 }
+
+.janela2 > h2{
+    width: 30vw;
+    color: var(--color-white-text);
+}
+
+
+/*
+.btns{
+    display: flex;
+    gap: 20px;
+}
+.btns > #canc{
+    cursor: pointer;
+    background: transparent;
+    border: 1px solid var(--color-red-text);
+    color: var(--color-red-text);
+    font-size: 15px;
+    border-radius: 2px;
+    padding: 10px 55px;
+    width: 50%;
+}
+.btns > #salv{
+    cursor: pointer;
+    background: transparent;
+    border: 1px solid var(--color-green-text);
+    color: var(--color-green-text);
+    font-size: 15px;
+    border-radius: 2px;
+    padding: 10px 55px;
+    width: 50%;
+}
+*/

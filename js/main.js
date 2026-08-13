@@ -4,8 +4,12 @@ import * as delet from './delete.js';
 
 
 const fundo = document.querySelector('#fundo')
+const fundo_edit = document.querySelector('#fundo-edit')
+const fundo_view = document.querySelector('#fundo-view')
 const transacao = document.querySelector('#nova-Transacao') 
 const btnCancelar = document.querySelector('#canc');
+const btnCancelar_edit = document.querySelector('#canc-edit');
+const btnFechar_view = document.querySelector('#fechar-view');
 const btnSalvar = document.querySelector('#salv');
 const formValor = document.querySelector('.formulario');
 const gasto = document.querySelector('#gasto')
@@ -28,6 +32,14 @@ btnCancelar.addEventListener("click", (event) => {
     functions.zerarOsCampos(fundo.querySelector('.center .janela .formulario'))
     functions.esconderPoP(fundo);
 });
+
+btnCancelar_edit.addEventListener("click", (event) => {
+    functions.esconderPoP(fundo_edit);
+})
+
+btnFechar_view.addEventListener("click", (event) => {
+    functions.esconderPoP(fundo_view);
+})
 
 btnSalvar.addEventListener("click", async (event) => {
     
@@ -67,11 +79,15 @@ delet.tbody.addEventListener('click', async function (e){
 
     if (e.target.classList.contains('icon-delete')) {
         functions.eliminar(e)
-    }else if(e.target.classList.contains('icon-view')){
-        alert("View")
+    }
+
+    if(e.target.classList.contains('icon-view')){
+       functions.mostrarPoP(fundo_view); 
         
-    }else if(e.target.classList.contains('icon-edit')){
-        alert("edit")
+    }
+    
+    if(e.target.classList.contains('icon-edit')){
+        functions.mostrarPoP(fundo_edit); 
     }
 
 
