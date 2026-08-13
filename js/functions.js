@@ -24,6 +24,20 @@ export function zerarOsCampos(e){
         
 }
 
+export function limitarInputData(input){
+    
+    const hoje = new Date();
+    const ano = hoje.getFullYear();
+    //console.log(hoje.toISOString().split("T")[0]);
+    //console.log(ano);
+    
+
+    input.min = `{ano}-01-01`;
+    input.max = hoje.toISOString().split("T")[0]
+    
+
+}
+//.split("T")[0]
 export function verificarVazio(e){
     
     const text = e.querySelector('#text').value ;

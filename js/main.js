@@ -13,6 +13,10 @@ const renda = document.querySelector('#renda')
 const total = document.querySelector('#total')
 
 
+const data = document.querySelector('#data')
+
+
+
 transacao.addEventListener("click", () => {
     functions.mostrarPoP(fundo);
 });
@@ -96,5 +100,7 @@ delet.tbody.addEventListener('click', async function (e){
 setInterval(() => {
     actions.carregarTabela()
 }, 1000);
+
+functions.limitarInputData(data)
 
 //// Mauro fox
