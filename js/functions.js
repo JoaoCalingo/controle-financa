@@ -195,3 +195,37 @@ export async function visualizar(e){
     document.querySelector(".view-tipo").textContent = "tipo: "+dados['tipoTransacao']
     document.querySelector(".view-data").textContent = "Data: "+dados['dataTransacao']
 }
+
+export async function editMostrar(e){
+    //Pegar o id 
+    const tr = e.target.closest('tr');
+    const id = tr.dataset.id; 
+
+    //Enviar para o php
+    const valor = new FormData();
+    
+    valor.append("id",id)
+
+    const enviar = {
+        method: "POST",
+        body: valor
+    } 
+
+    const response = await fetch("php/view.php", enviar);
+    
+    //Receber dados do PHP
+    const dados = await response.json();
+
+    //Inserir no modal
+    document.querySelector(".edit-id").textContent = "ID: "+dados['idTransacao']
+    document.querySelector(".edit-nome").value = dados['nomeTransacao']
+    document.querySelector(".edit-quantia").value = dados['quantiaTransacao']      
+
+    if (dados['tipoTransacao'] == 'Renda') {
+        document.querySelector("#edit-renda").checked = true
+    }else{
+        document.querySelector("#edit-gasto").checked = true
+    }
+
+    document.querySelector(".edit-data").value = dados['dataTransacao']
+}
