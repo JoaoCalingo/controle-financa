@@ -26,15 +26,34 @@
     flex-direction: column;
     gap: 20px;
     width: 100%;
-    height: 100%;
+    height: 50vh;
+    position: relative;
 }
 
 .janela2 > h2{
     width: 30vw;
     color: var(--color-white-text);
+    
 }
+.janela2 > p{
+    color: var(--color-white-text);
+} 
 
+#fechar-view{
+    cursor: pointer;
+    border: none;
+    color: var(--color-white-text);
+    width: 100px;
+    background-color: var(--color-red-suave);
+    padding: 10px 20px;
+    border-radius: 5px;
+    font-size: 12px;
+    position: absolute;
+    right: 20px;
+    bottom: 10px;
+    
 
+}
 /*
 .btns{
     display: flex;
