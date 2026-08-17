@@ -33,7 +33,6 @@
 .janela2 > h2{
     width: 30vw;
     color: var(--color-white-text);
-    
 }
 .janela2 > p{
     color: var(--color-white-text);
@@ -51,32 +50,4 @@
     position: absolute;
     right: 20px;
     bottom: 10px;
-    
-
 }
-/*
-.btns{
-    display: flex;
-    gap: 20px;
-}
-.btns > #canc{
-    cursor: pointer;
-    background: transparent;
-    border: 1px solid var(--color-red-text);
-    color: var(--color-red-text);
-    font-size: 15px;
-    border-radius: 2px;
-    padding: 10px 55px;
-    width: 50%;
-}
-.btns > #salv{
-    cursor: pointer;
-    background: transparent;
-    border: 1px solid var(--color-green-text);
-    color: var(--color-green-text);
-    font-size: 15px;
-    border-radius: 2px;
-    padding: 10px 55px;
-    width: 50%;
-}
-*/
