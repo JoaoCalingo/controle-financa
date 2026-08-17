@@ -19,8 +19,8 @@
 }
 
 .janela2{
-    /*var(--color-pop-pap)*/
-    background-color: red ;
+    /**/
+    background-color: var(--color-pop-pap) ;
     padding: 20px 10px;
     display: flex;
     flex-direction: column;
