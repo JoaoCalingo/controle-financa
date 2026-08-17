@@ -28,6 +28,10 @@ class Banco
         return $td->view($valor);
     }
 
+    public function editar(Transacao $ts){
+        return $td->edit($ts);
+    }
+
    
 }
 

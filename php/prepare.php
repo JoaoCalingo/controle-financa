@@ -16,6 +16,7 @@ class Preparar{
 
     public function settar(){
         $ts = new Transacao();
+        $ts->setId($_POST['idTransacao']);
         $ts->setNome($_POST['nameTransacao']);
         $ts->setQtd($_POST['qtdTransacao']);
         $ts->setTipo($_POST['tipoTransacao']);

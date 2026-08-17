@@ -24,6 +24,27 @@ class TransacaoDao{
 		return $req;
 	}
 
+	public function edit(Transacao $ts){
+		$sql = "UPDATE transacao 
+		SET nomeTransacao = ? , quantiaTransacao = ? , tipoTransacao = ? , dataTransacao = ? 
+		WHERE idTransacao = ?";
+		$stmt = Connect::getCon()->prepare($sql);
+		$stmt->bindValue(1, $ts->getNome());
+		$stmt->bindValue(2, $ts->getQtd());
+		$stmt->bindValue(3, $ts->getTipo());
+		$stmt->bindValue(4, $ts->getData());
+		$stmt->bindValue(5, $ts->getId());
+
+		if ($stmt->execute()) {
+			//sucesso
+			$req = ['status' => 'sucesso', 'msg' => 'Sucesso ao Editar'];
+			return $req;
+		}
+		// erro
+		$req = ['status' => 'error', 'msg' => 'Erro ao Editar'];
+		return $req;
+	}
+
 	public function read(){
 		$sql = "SELECT * FROM transacao";
 		$stmt = Connect::getCon()->prepare($sql);

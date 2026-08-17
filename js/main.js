@@ -72,8 +72,8 @@ btnEdit.addEventListener('click', async function (e){
 
         console.log(formData);
         
-        /*
-        const response = await fetch("php/fetch.php", enviar);
+        
+        const response = await fetch("php/edit.php", enviar);
         
         const dados = await response.json();
 
@@ -83,7 +83,7 @@ btnEdit.addEventListener('click', async function (e){
         }else{
             actions.mostrarMsg(dados.msg, dados.status);
         }
-        */
+        
     }else{
         alert(valor);
     }
