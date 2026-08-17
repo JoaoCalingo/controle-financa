@@ -12,11 +12,13 @@ const btnCancelar_edit = document.querySelector('#canc-edit');
 const btnFechar_view = document.querySelector('#fechar-view');
 const btnSalvar = document.querySelector('#salv');
 const formValor = document.querySelector('.formulario');
+const formulario2 = document.querySelector('#formulario2')
 const gasto = document.querySelector('#gasto')
 const renda = document.querySelector('#renda')
 const total = document.querySelector('#total')
 
 const data = document.querySelector('#data')
+const data2 = document.querySelector('.edit-data')
 
 const btnEdit = document.querySelector('#btnEditar')
 
@@ -31,10 +33,12 @@ btnCancelar.addEventListener("click", (event) => {
 });
 
 btnCancelar_edit.addEventListener("click", (event) => {
+    event.preventDefault();
     functions.esconderPoP(fundo_edit);
 })
 
 btnFechar_view.addEventListener("click", (event) => {
+    event.preventDefault();
     functions.esconderPoP(fundo_view);
 })
 
@@ -51,8 +55,38 @@ btnSalvar.addEventListener("click", async (event) => {
 });
 
 btnEdit.addEventListener('click', async function (e){
-    console.log('clicoou no edit');
+    e.preventDefault();
+
+    let valor = functions.verificarVazio(formulario2);
+    /*
+    console.log(formulario2)
+    console.log(valor);
+    */
+    if (valor === 'ok' ) {
+        const formData = new FormData(formulario2);
     
+        const enviar = {
+            method: "POST",
+            body: formData
+        } 
+
+        console.log(formData);
+        
+        /*
+        const response = await fetch("php/fetch.php", enviar);
+        
+        const dados = await response.json();
+
+        if (dados.status === 'sucesso') {
+            actions.mostrarMsg(dados.msg,dados.status);
+            
+        }else{
+            actions.mostrarMsg(dados.msg, dados.status);
+        }
+        */
+    }else{
+        alert(valor);
+    }
 })
 
 delet.tbody.addEventListener('click', async function (e){
@@ -80,5 +114,6 @@ setInterval(() => {
 }, 1000);
 
 functions.limitarInputData(data)
+functions.limitarInputData(data2)
 
 //// Mauro fox
