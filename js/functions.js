@@ -1,3 +1,4 @@
+import * as actions from './action.js';
 
 export function mostrarPoP(e){
     e.style.display = 'block'; 
@@ -135,6 +136,39 @@ export function conteudoTabela(tbody,dados){
 
         tbody.appendChild(tr);
     }
+
+}
+
+export async function salvar(formValor){
+
+    let valor = verificarVazio(formValor);
+    
+    if (valor === 'ok' ) {
+        const foru = new FormData(formValor);
+    
+        const enviar = {
+            method: "POST",
+            body: foru
+        } 
+        
+        const response = await fetch("php/fetch.php", enviar);
+        
+        const dados = await response.json();
+
+        if (dados.status === 'sucesso') {
+            actions.mostrarMsg(dados.msg,dados.status);
+            
+        }else{
+            actions.mostrarMsg(dados.msg, dados.status);
+        }
+        
+    }else{
+        alert(valor);
+    }
+}
+
+export async function editar(){
+
 }
 
 export async function eliminar(e){

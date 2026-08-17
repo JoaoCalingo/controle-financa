@@ -18,6 +18,8 @@ const total = document.querySelector('#total')
 
 const data = document.querySelector('#data')
 
+const btnEdit = document.querySelector('#btnEditar')
+
 transacao.addEventListener("click", () => {
     functions.mostrarPoP(fundo);
 });
@@ -39,39 +41,19 @@ btnFechar_view.addEventListener("click", (event) => {
 btnSalvar.addEventListener("click", async (event) => {
     
     event.preventDefault(); // para não Atualizar a página
-       
-    let valor = functions.verificarVazio(formValor);
-
-    if (valor === 'ok' ) {
-        const foru = new FormData(formValor);
     
-        const enviar = {
-            method: "POST",
-            body: foru
-        } 
-        
-        const response = await fetch("php/fetch.php", enviar);
-        
-        const dados = await response.json();
-
-        if (dados.status === 'sucesso') {
-            actions.mostrarMsg(dados.msg,dados.status);
-            
-        }else{
-            actions.mostrarMsg(dados.msg, dados.status);
-        }
-       
-    }else{
-        alert(valor);
-    }
+    //salvar no Banco
+    functions.salvar(formValor)
 
     functions.zerarOsCampos(fundo.querySelector('.center .janela .formulario'))
     functions.esconderPoP(fundo);
     
 });
 
-const janela2 = document.querySelector(".janela2")
-let idView = janela2.querySelector(".view-id")
+btnEdit.addEventListener('click', async function (e){
+    console.log('clicoou no edit');
+    
+})
 
 delet.tbody.addEventListener('click', async function (e){
 
