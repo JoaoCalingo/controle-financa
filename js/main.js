@@ -70,6 +70,9 @@ btnSalvar.addEventListener("click", async (event) => {
     
 });
 
+const janela2 = document.querySelector(".janela2")
+let idView = janela2.querySelector(".view-id")
+
 delet.tbody.addEventListener('click', async function (e){
 
     if (e.target.classList.contains('icon-delete')) {
@@ -77,13 +80,17 @@ delet.tbody.addEventListener('click', async function (e){
     }
 
     if(e.target.classList.contains('icon-view')){
-        functions.mostrarPoP(fundo_view); 
-        
+        //mostrar o modal de view
+        functions.mostrarPoP(fundo_view);
+
+        //Pegar o id 
         const tr = e.target.closest('tr');
         const id = tr.dataset.id; 
+
+        //Enviar para o php
         
         const valor = new FormData();
-
+        
         valor.append("id",id)
 
         const enviar = {
@@ -93,14 +100,20 @@ delet.tbody.addEventListener('click', async function (e){
 
         const response = await fetch("php/view.php", enviar);
         
+        //Receber dados do PHP
         const dados = await response.json();
 
         console.log(dados);
         
-        console.log(dados['dataTransacao'])
+
+        //Inserir no modal
         
-       
-       
+        document.querySelector(".view-id").textContent = "ID: "+dados['idTransacao']
+        document.querySelector(".view-nome").textContent = "Nome: "+dados['nomeTransacao']
+        document.querySelector(".view-quantia").textContent = "Quantia: "+dados['quantiaTransacao']
+        document.querySelector(".view-tipo").textContent = "tipo: "+dados['tipoTransacao']
+        document.querySelector(".view-data").textContent = "Data: "+dados['dataTransacao']
+        
     }
     
     if(e.target.classList.contains('icon-edit')){

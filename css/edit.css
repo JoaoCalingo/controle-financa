@@ -19,13 +19,14 @@
 }
 
 .janela2{
-    background-color: var(--color-pop-pap);
+    /*var(--color-pop-pap)*/
+    background-color: red ;
     padding: 20px 10px;
     display: flex;
     flex-direction: column;
     gap: 20px;
     width: 100%;
-    height: 100%;
+    height: 70vh;
 }
 .janela2 > h2{
     width: 30vw;
@@ -36,17 +37,17 @@
     display: flex;
     gap: 20px;
 }
-.btns > #canc{
+.btns > #canc-edit{
     cursor: pointer;
-    background: transparent;
-    border: 1px solid var(--color-red-text);
-    color: var(--color-red-text);
+    background: var(--color-red-suave);
+    border: none;
+    color: var(--color-white-text);
     font-size: 15px;
     border-radius: 2px;
     padding: 10px 55px;
     width: 50%;
 }
-.btns > #salv{
+.btns > #btnEditar{
     cursor: pointer;
     background: transparent;
     border: 1px solid var(--color-green-text);

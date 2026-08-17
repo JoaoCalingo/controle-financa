@@ -126,11 +126,22 @@
 			<div class="janela">
 				<div class="janela2">
 					<h2>Editar Transação</h2>
-					<p>ID: </p>
-					<p>Nome: </p>
-					<p>Quantia: </p>
-					<p>Tipo: </p>
-					<p>Data: </p>
+					<hr>
+					<p class="edit-id">ID: </p>
+					<input type="text" name="nameTransacao" placeholder="Nome da Transação" id="text" class="edit-nome">
+					<input type="number" name="qtdTransacao" placeholder="Quantia da Transação" id="number" class="edit-nome">
+					<div class="tipoTra">
+						<div class="rend-tra">
+							<input type="radio" name="tipoTransacao" id="renda_R" class="radio" value="Renda">
+							<label for="renda_R">Renda</label>
+						</div>
+						<div class="gast-tra">
+							<input type="radio" name="tipoTransacao" id="gasto_G" class="radio" value="Gasto">
+							<label for="gasto_G">Gasto</label>
+						</div>
+						
+					</div>
+					<input type="date" name="datatransacao" id="data" class="edit-data">
 					<div class="btns">
 						<button id="canc-edit">cancelar</button>
 						<button id="btnEditar">Editar</button>
@@ -146,11 +157,11 @@
 				<div class="janela2">
 					<h2>Visualizar Transação</h2>
 					<hr>
-					<p>ID</p>
-					<p>Nome: </p>
-					<p>Quantia: </p>
-					<p>Tipo: </p>
-					<p>Data: </p>
+					<p class="view-id">ID: </p>
+					<p class="view-nome">Nome: </p>
+					<p class="view-quantia">Quantia: </p>
+					<p class="view-tipo">Tipo: </p>
+					<p class="view-data">Data: </p>
 
 					<button id="fechar-view">fechar</button>
 				</div>

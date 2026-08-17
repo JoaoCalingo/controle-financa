@@ -10,7 +10,7 @@
     /*backdrop-filter: blur;*/
 }
 
-.center{
+#fundo-view > .center{
     display: flex;
     align-items: center;
     justify-content: center;
@@ -19,7 +19,7 @@
     
 }
 
-.janela2{
+#fundo-view > .center > .janela > .janela2{
     background-color: var(--color-pop-pap);
     padding: 20px 10px;
     display: flex;
@@ -30,15 +30,15 @@
     position: relative;
 }
 
-.janela2 > h2{
+#fundo-view > .center > .janela > .janela2 > h2{
     width: 30vw;
     color: var(--color-white-text);
 }
-.janela2 > p{
+#fundo-view > .center > .janela > .janela2 > p{
     color: var(--color-white-text);
 } 
 
-#fechar-view{
+#fundo-view > .center > .janela > .janela2 > #fechar-view{
     cursor: pointer;
     border: none;
     color: var(--color-white-text);
