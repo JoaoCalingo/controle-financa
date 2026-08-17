@@ -77,8 +77,30 @@ delet.tbody.addEventListener('click', async function (e){
     }
 
     if(e.target.classList.contains('icon-view')){
-       functions.mostrarPoP(fundo_view); 
+        functions.mostrarPoP(fundo_view); 
         
+        const tr = e.target.closest('tr');
+        const id = tr.dataset.id; 
+        
+        const valor = new FormData();
+
+        valor.append("id",id)
+
+        const enviar = {
+            method: "POST",
+            body: valor
+        } 
+
+        const response = await fetch("php/view.php", enviar);
+        
+        const dados = await response.json();
+
+        console.log(dados);
+        
+        console.log(dados['dataTransacao'])
+        
+       
+       
     }
     
     if(e.target.classList.contains('icon-edit')){

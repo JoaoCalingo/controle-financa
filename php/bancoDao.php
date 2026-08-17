@@ -23,7 +23,7 @@ class Banco
         return $td->delete($valor);
     }
 
-    public function view($valor){
+    public function visualizar($valor){
         $td = new TransacaoDao();
         return $td->view($valor);
     }

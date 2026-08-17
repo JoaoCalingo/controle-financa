@@ -167,3 +167,7 @@ export async function eliminar(e){
         }
     }
 }
+
+export async function visualizar(e){
+
+}

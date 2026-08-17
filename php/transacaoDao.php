@@ -45,7 +45,7 @@ class TransacaoDao{
 		$stmt->bindValue(1, $id);
 		$stmt->execute();
 
-		if ($stmt->rowCount() == 1) {
+		if ($stmt->rowCount()) {
 			$result = $stmt->fetchAll(PDO::FETCH_ASSOC);
 			return $result;
 		}
