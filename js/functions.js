@@ -169,5 +169,29 @@ export async function eliminar(e){
 }
 
 export async function visualizar(e){
+    //Pegar o id 
+    const tr = e.target.closest('tr');
+    const id = tr.dataset.id; 
 
+    //Enviar para o php
+    const valor = new FormData();
+    
+    valor.append("id",id)
+
+    const enviar = {
+        method: "POST",
+        body: valor
+    } 
+
+    const response = await fetch("php/view.php", enviar);
+    
+    //Receber dados do PHP
+    const dados = await response.json();
+
+    //Inserir no modal
+    document.querySelector(".view-id").textContent = "ID: "+dados['idTransacao']
+    document.querySelector(".view-nome").textContent = "Nome: "+dados['nomeTransacao']
+    document.querySelector(".view-quantia").textContent = "Quantia: "+dados['quantiaTransacao']
+    document.querySelector(".view-tipo").textContent = "tipo: "+dados['tipoTransacao']
+    document.querySelector(".view-data").textContent = "Data: "+dados['dataTransacao']
 }
