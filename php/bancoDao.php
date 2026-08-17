@@ -29,6 +29,7 @@ class Banco
     }
 
     public function editar(Transacao $ts){
+        $td = new TransacaoDao();
         return $td->edit($ts);
     }
 

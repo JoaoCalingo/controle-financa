@@ -16,6 +16,8 @@
         $banco = new Banco();
         $return = $banco->editar($ts);
 
+        
+
         echo json_encode($return); // enviar para JS como array
     }else{
         

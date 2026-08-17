@@ -58,31 +58,33 @@ btnEdit.addEventListener('click', async function (e){
     e.preventDefault();
 
     let valor = functions.verificarVazio(formulario2);
-    /*
-    console.log(formulario2)
-    console.log(valor);
-    */
+  
+    let id = document.querySelector(".edit-id").innerHTML.split("ID: ")[1];
+
+
     if (valor === 'ok' ) {
-        const formData = new FormData(formulario2);
-    
+        let formData = new FormData(formulario2);
+
+        formData.append('idTransacao', id)
+        
         const enviar = {
             method: "POST",
             body: formData
         } 
 
         console.log(formData);
-        
+
         
         const response = await fetch("php/edit.php", enviar);
         
-        const dados = await response.json();
+       // const dados = await response.json();
 
         if (dados.status === 'sucesso') {
             actions.mostrarMsg(dados.msg,dados.status);
-            
         }else{
             actions.mostrarMsg(dados.msg, dados.status);
         }
+        
         
     }else{
         alert(valor);
