@@ -57,38 +57,9 @@ btnSalvar.addEventListener("click", async (event) => {
 btnEdit.addEventListener('click', async function (e){
     e.preventDefault();
 
-    let valor = functions.verificarVazio(formulario2);
-  
-    let id = document.querySelector(".edit-id").innerHTML.split("ID: ")[1];
-
-
-    if (valor === 'ok' ) {
-        let formData = new FormData(formulario2);
-
-        formData.append('idTransacao', id)
-        
-        const enviar = {
-            method: "POST",
-            body: formData
-        } 
-
-        console.log(formData);
-
-        
-        const response = await fetch("php/edit.php", enviar);
-        
-       // const dados = await response.json();
-
-        if (dados.status === 'sucesso') {
-            actions.mostrarMsg(dados.msg,dados.status);
-        }else{
-            actions.mostrarMsg(dados.msg, dados.status);
-        }
-        
-        
-    }else{
-        alert(valor);
-    }
+    functions.editar(formulario2);
+    
+    functions.esconderPoP(fundo_edit);
 })
 
 delet.tbody.addEventListener('click', async function (e){

@@ -167,8 +167,36 @@ export async function salvar(formValor){
     }
 }
 
-export async function editar(){
+export async function editar(formulario2){
+    let valor = verificarVazio(formulario2);
+      
+    let id = document.querySelector(".edit-id").innerHTML.split("ID: ")[1];
 
+
+    if (valor === 'ok' ) {
+        let formData = new FormData(formulario2);
+
+        formData.append('idTransacao', id)
+        
+        const enviar = {
+            method: "POST",
+            body: formData
+        } 
+
+        const response = await fetch("php/edit.php", enviar);
+        
+        const dados = await response.json();
+
+        if (dados.status === 'sucesso') {
+            actions.mostrarMsg(dados.msg,dados.status);
+        }else{
+            actions.mostrarMsg(dados.msg, dados.status);
+        }
+        
+        
+    }else{
+        alert(valor);
+    }
 }
 
 export async function eliminar(e){
