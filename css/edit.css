@@ -55,10 +55,10 @@
     justify-content: flex-start;
     gap: 20px;
 }
-#fundo-edit > .center > .janela > .janela2 > #renda_R{
+#fundo-edit > .center > .janela > .janela2 > .tipoTra > .rend-tra > #edit-renda{
     accent-color: var(--color-green-text);
 }
-#fundo-edit > .center > .janela > .janela2 > #gasto_G{
+#fundo-edit > .center > .janela > .janela2 > .tipoTra > .gast-tra > #edit-gasto{
     accent-color: var(--color-red-text);
 }
 #fundo-edit > .center > .janela > .janela2 > .tipoTra > .rend-tra > label{
