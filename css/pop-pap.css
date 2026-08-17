@@ -68,8 +68,8 @@
 .btns > #canc{
     cursor: pointer;
     background: transparent;
-    border: 1px solid var(--color-red-text);
-    color: var(--color-red-text);
+    border: 1px solid var(--color-red-suave);
+    color: var(--color-red-suave);
     font-size: 15px;
     border-radius: 2px;
     padding: 10px 55px;

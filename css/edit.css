@@ -49,6 +49,28 @@
     background-color: var(--color-white-card);
 }
 
+#fundo-edit > .center > .janela > .janela2 > .tipoTra{
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    gap: 20px;
+}
+#fundo-edit > .center > .janela > .janela2 > #renda_R{
+    accent-color: var(--color-green-text);
+}
+#fundo-edit > .center > .janela > .janela2 > #gasto_G{
+    accent-color: var(--color-red-text);
+}
+#fundo-edit > .center > .janela > .janela2 > .tipoTra > .rend-tra > label{
+    color: var(--color-green-text);
+    cursor: pointer;
+}
+
+#fundo-edit > .center > .janela > .janela2 > .tipoTra > .gast-tra > label{
+    color: var(--color-red-text);
+    cursor: pointer;
+}
+
 #fundo-edit > .center > .janela > .janela2 > .btns{
     display: flex;
     gap: 20px;
