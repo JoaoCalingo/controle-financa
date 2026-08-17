@@ -39,6 +39,18 @@ class TransacaoDao{
 		}
 	}
 
+	public function view($id){
+		$sql = "SELECT * FROM transacao WHERE idTransacao = ?";
+		$stmt = Connect::getCon()->prepare($sql);
+		$stmt->bindValue(1, $id);
+		$stmt->execute();
+
+		if ($stmt->rowCount() == 1) {
+			$result = $stmt->fetchAll(PDO::FETCH_ASSOC);
+			return $result;
+		}
+	}
+
 	public function pesca($valor){
 		$sql = "SELECT * FROM transacao WHERE nomeTransacao LIKE ?";
 		$stmt = Connect::getCon()->prepare($sql);

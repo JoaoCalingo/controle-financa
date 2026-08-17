@@ -16,16 +16,11 @@ const gasto = document.querySelector('#gasto')
 const renda = document.querySelector('#renda')
 const total = document.querySelector('#total')
 
-
 const data = document.querySelector('#data')
-
-
 
 transacao.addEventListener("click", () => {
     functions.mostrarPoP(fundo);
 });
-
-
 
 btnCancelar.addEventListener("click", (event) => {
     event.preventDefault();
