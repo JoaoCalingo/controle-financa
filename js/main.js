@@ -86,7 +86,11 @@ setInterval(() => {
     actions.carregarTabela()
 }, 1000);
 
+onload(
+    actions.carregarTabela()
+)
+
 functions.limitarInputData(data)
 functions.limitarInputData(data2)
 
-//// Mauro fox
+//// by : Mauro fox
