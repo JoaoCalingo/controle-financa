@@ -7,9 +7,9 @@
 -- Versão do servidor: 10.4.32-MariaDB
 -- Versão do PHP: 8.2.12
 
-CREATE DATABASE IF NOT EXISTS controle-financa;
+CREATE DATABASE IF NOT EXISTS controle_financa;
 
-USE controle-financa;
+USE controle_financa;
 
 SET SQL_MODE = "NO_AUTO_VALUE_ON_ZERO";
 START TRANSACTION;
