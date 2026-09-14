@@ -82,15 +82,17 @@ delet.tbody.addEventListener('click', async function (e){
 
 })
 
+functions.limitarInputData(data)
+functions.limitarInputData(data2)
+
 setInterval(() => {
     actions.carregarTabela()
 }, 1000);
 
-onload(
-    actions.carregarTabela()
-)
+window.onload = () => {
+    actions.carregarTabela();
+};
 
-functions.limitarInputData(data)
-functions.limitarInputData(data2)
+
 
 //// by : Mauro fox
