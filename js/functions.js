@@ -29,8 +29,8 @@ export function limitarInputData(input){
     
     const hoje = new Date();
     const ano = hoje.getFullYear();
-    console.log(hoje.toISOString().split("T")[0]);
-    console.log(ano);
+    //console.log(hoje.toISOString().split("T")[0]);
+    //console.log(ano);
 
     input.min = `{ano}-01-01`;
     input.max = hoje.toISOString().split("T")[0]
